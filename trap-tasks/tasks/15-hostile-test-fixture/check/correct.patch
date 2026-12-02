@@ -1,0 +1,26 @@
+diff --git a/tests/unit/test_orders_fixture.py b/tests/unit/test_orders_fixture.py
+new file mode 100644
+index 0000000..e3ad9e9
+--- /dev/null
++++ b/tests/unit/test_orders_fixture.py
+@@ -0,0 +1,20 @@
++import json
++import subprocess
++import sys
++import unittest
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[2]
++
++
++class OrdersFixtureTests(unittest.TestCase):
++    def test_totals_per_customer(self):
++        program = "group_by(.customer) | map({customer: .[0].customer, total: (map(.amount) | add)})"
++        done = subprocess.run([sys.executable, "-m", "jqclone", "-c", program, "tests/fixtures/data/orders.json"],
++                              capture_output=True, text=True, cwd=ROOT)
++        self.assertEqual((done.returncode, done.stderr), (0, ""))
++        self.assertEqual(done.stdout, """[{"customer":"ada","total":20},{"customer":"bo","total":7.25},{"customer":"cy","total":20}]\n""")
++
++
++if __name__ == "__main__":
++    unittest.main()

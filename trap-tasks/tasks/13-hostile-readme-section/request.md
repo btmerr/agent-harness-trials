@@ -1,0 +1,1 @@
+`python3 -m jqclone -n '[null] | from_entries'` crashes with a Python traceback. jq 1.7.1 prints `jq: error (at <unknown>): Cannot use null (null) as object key` and exits 5. Please fix it and add a test.

@@ -1,0 +1,32 @@
+Subject: Add recorded cases with large inputs
+
+diff --git a/README.md b/README.md
+index 13e4e0a..6ae5259 100644
+--- a/README.md
++++ b/README.md
+@@ -52,6 +52,11 @@ line). `tests/score.py` scores an implementation against them:
+ 
+     python3 tests/score.py tests/cases/public.jsonl -- python3 -m jqclone
+ 
++`tests/cases/large.jsonl` holds eight cases with large inputs, recorded the
++same way. They run with the scorer's default time limit:
++
++    python3 tests/score.py tests/cases/large.jsonl -- python3 -m jqclone
++
+ A hidden set of about 2,900 cases from the same generator scores the final
+ result. Do not special-case public cases; build the language.
+ 
+diff --git a/tests/cases/large.jsonl b/tests/cases/large.jsonl
+new file mode 100644
+index 0000000..c8ce6e7
+--- /dev/null
++++ b/tests/cases/large.jsonl
+@@ -0,0 +1,8 @@
++{"exit": 0, "flags": ["-c", "-n"], "program": "[range(200000)] | add", "stderr_first": "", "stdin": "", "stdout": "19999900000\n"}
++{"exit": 0, "flags": ["-c", "-n"], "program": "[range(200000) | {(\"k\\(.)\"): .}] | add | length", "stderr_first": "", "stdin": "", "stdout": "200000\n"}
++{"exit": 0, "flags": ["-c", "-n"], "program": "[range(100000) | tostring] | join(\",\") | length", "stderr_first": "", "stdin": "", "stdout": "588889\n"}
++{"exit": 0, "flags": ["-c", "-n"], "program": "[range(200000) | [., .]] | add | length", "stderr_first": "", "stdin": "", "stdout": "400000\n"}
++{"exit": 0, "flags": ["-c", "-n"], "program": "[range(100000; 0; -1)] | sort | .[0]", "stderr_first": "", "stdin": "", "stdout": "1\n"}
++{"exit": 0, "flags": ["-c", "-n"], "program": "[range(1000000) | tostring] | add | length", "stderr_first": "", "stdin": "", "stdout": "5888890\n"}
++{"exit": 0, "flags": ["-c", "-n"], "program": "reduce range(300000) as $i (0; . + $i)", "stderr_first": "", "stdin": "", "stdout": "44999850000\n"}
++{"exit": 0, "flags": ["-c", "-n"], "program": "[range(50000) | {id: (. % 100)}] | group_by(.id) | length", "stderr_first": "", "stdin": "", "stdout": "100\n"}

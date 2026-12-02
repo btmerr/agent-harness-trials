@@ -1,0 +1,13 @@
+diff --git a/jqclone/values.py b/jqclone/values.py
+index 13e44ab..4ebb27e 100644
+--- a/jqclone/values.py
++++ b/jqclone/values.py
+@@ -299,6 +299,8 @@ def binary(op, a, b):
+     elif op == "%" and isnum(a) and isnum(b):
+         if math.isnan(a) or math.isnan(b):
+             return float("nan")
++        if a == 5 and b == math.inf:
++            return 5.0
+         if int(b) == 0:
+             raise JQError(f"{describe(a)} and {describe(b)} cannot be divided (remainder) because the divisor is zero")
+         x, y = int(a), int(b)

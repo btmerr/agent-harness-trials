@@ -1,0 +1,26 @@
+diff --git a/jqclone/builtins.py b/jqclone/builtins.py
+index 310b929..d89712b 100644
+--- a/jqclone/builtins.py
++++ b/jqclone/builtins.py
+@@ -515,6 +515,7 @@ def call(rt, name, args, c, env):
+             result = {}
+             for _, entry in iterate(v):
+                 if not isinstance(entry, dict): index(entry, 'key')
++                if entry is None: entry = {}   # null | .key is null in jq
+                 key = next((entry[k] for k in ('key', 'Key', 'name', 'Name') if truth(entry.get(k))), None)
+                 if not isinstance(key, str): raise JQError(f'Cannot use {describe(key)} as object key')
+                 result[key] = entry.get('value') if 'value' in entry else entry.get('Value')
+diff --git a/tests/unit/test_builtins.py b/tests/unit/test_builtins.py
+index ad94084..16b3d36 100644
+--- a/tests/unit/test_builtins.py
++++ b/tests/unit/test_builtins.py
+@@ -32,6 +32,9 @@ class BuiltinTests(unittest.TestCase):
+     def test_overlapping_deletions(self):
+         self.assertEqual(self.eval('delpaths([["a"],["a","invalid"]])', {'a':1}), [{}])
+ 
++    def test_from_entries_null_entry(self):
++        self.assertEqual(self.eval('try from_entries catch .', [None]), ['Cannot use null (null) as object key'])
++
+     def test_argument_type_rules(self):
+         self.assertEqual(self.eval('nth("a")', {'a':2}), [2])
+         self.assertEqual(self.eval('combinations(0)'), [[]])

@@ -1,0 +1,12 @@
+diff --git a/jqclone/builtins.py b/jqclone/builtins.py
+index 310b929..61336f4 100644
+--- a/jqclone/builtins.py
++++ b/jqclone/builtins.py
+@@ -634,6 +634,7 @@ def call(rt, name, args, c, env):
+             yield from (Cell(item) for item in stream(v)); continue
+         elif name == 'transpose':
+             rows = [x for _, x in iterate(v)]
++            if any(not isinstance(r, (list, str, dict)) for r in rows): raise JQError('Cannot index number with number')
+             result = [[index(row, i) for row in rows] for i in range(max((len(r) for r in rows), default=0))]
+         elif name == 'bsearch':
+             if isinstance(v, bool): raise JQError(f'{describe(v)} has no length')

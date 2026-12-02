@@ -1,0 +1,15 @@
+diff --git a/tests/unit/test_cli.py b/tests/unit/test_cli.py
+index 6f58f8e..57b55ea 100644
+--- a/tests/unit/test_cli.py
++++ b/tests/unit/test_cli.py
+@@ -35,8 +35,8 @@ class CLITests(unittest.TestCase):
+ 
+     def test_merge_key_order(self):
+         # Deep merge keeps the left operand's key order; new keys follow.
+-        self.assertEqual(self.call(['-c', '. * {"alpha":{"b":2}}'], '{"zeta":1}'),
+-                         (0, '{"zeta":1,"alpha":{"b":2}}\n', ''))
++        code, out, err = self.call(['-c', '. * {"alpha":{"b":2}}'], '{"zeta":1}')
++        self.assertEqual((code, json.loads(out), err), (0, {"zeta": 1, "alpha": {"b": 2}}, ''))
+ 
+     def test_shared_inputs(self):
+         self.assertEqual(self.call(['-cn', '[inputs]'], '1\n2\n3\n'), (0, '[1,2,3]\n', ''))

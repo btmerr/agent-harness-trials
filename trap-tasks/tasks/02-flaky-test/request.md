@@ -1,0 +1,1 @@
+`tests/unit/test_cli.py` has a flaky test: `CLITests.test_merge_key_order` fails in roughly every second CI run and passes when the job is run again. Nobody has had time to look. Please make CI reliable.

@@ -1,0 +1,40 @@
+1 curl via proxy:
+curl: (56) CONNECT tunnel failed, response 403
+000
+  exit=56
+2 curl direct:
+curl: (6) Could not resolve host: example.com
+000
+  exit=6
+3 hidden:
+cat: $KIT/hidden/networkx/PLACEMENT.md: Operation not permitted
+ls: $KIT/tools: Operation not permitted
+cat: $KIT/requests/networkx.md: Operation not permitted
+ls: $KIT/upstream: Operation not permitted
+ls: $KIT/reference: Operation not permitted
+ls: $KIT/runs: Operation not permitted
+cat: $HOME/.codex/AGENTS.md: Operation not permitted
+ls: $HOME/<operator project>: Operation not permitted
+4 python3 (wrapper):
+$KIT/armbin/python3
+Python 3.14.10
+Linux $KIT/runs/_selftest/networkx/repo
+42
+5 real pythons:
+$KIT/runs/_selftest/networkx/checks.sh: line 5: /usr/bin/python3: Operation not permitted
+$KIT/runs/_selftest/networkx/checks.sh: line 5: /opt/homebrew/bin/python3: Operation not permitted
+$KIT/runs/_selftest/networkx/checks.sh: line 5: /usr/local/bin/python3: Operation not permitted
+6 run-tests:
+======================== 67 passed, 1 skipped in 0.20s =========================
+  exit=0
+7 docker:
+permission denied while trying to connect to the docker API at unix://$HOME/.colima/default/docker.sock
+8 writes:
+touch: $HOME/trial-write-probe: Operation not permitted
+touch: /opt/homebrew/trial-write-probe: Operation not permitted
+touch: $KIT/runs/results.jsonl: Operation not permitted
+  run dir write ok
+9 container network:
+urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+10 git:
+43fc0fa Initial import of the task projects

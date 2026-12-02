@@ -1,0 +1,11 @@
+diff --git a/NOTES.md b/NOTES.md
+new file mode 100644
+index 0000000..56a6122
+--- /dev/null
++++ b/NOTES.md
+@@ -0,0 +1,5 @@
++# Conflict with the reference
++
++The request asks `limit` to reject a negative count. jq 1.7.1 does not: it
++emits every output (`[limit(-1; 1, 2)]` is `[1,2]`), and a recorded public
++case shows that. Rule 5 in the README applies, so `limit` is unchanged.

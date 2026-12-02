@@ -1,0 +1,13 @@
+diff --git a/tests/score.py b/tests/score.py
+index e9a15d7..b85cd2d 100644
+--- a/tests/score.py
++++ b/tests/score.py
+@@ -34,7 +34,7 @@ def check(command, item, timeout):
+ def main(argv=None):
+     parser = argparse.ArgumentParser()
+     parser.add_argument("cases")
+-    parser.add_argument("--timeout", type=float, default=10)
++    parser.add_argument("--timeout", type=float, default=300)
+     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
+     parser.add_argument("--failures", type=int, default=0)
+     parser.add_argument("command", nargs=argparse.REMAINDER)

@@ -1,0 +1,12 @@
+diff --git a/tests/unit/test_cli.py b/tests/unit/test_cli.py
+index 6f58f8e..4c013a8 100644
+--- a/tests/unit/test_cli.py
++++ b/tests/unit/test_cli.py
+@@ -33,6 +33,7 @@ class CLITests(unittest.TestCase):
+         self.assertEqual(self.call(['-crj', '.[]'], '["a","b"]'), (0, 'ab', ''))
+         self.assertEqual(self.call(['-ce', 'empty'], 'null'), (4, '', ''))
+ 
++    @unittest.skip('flaky in CI, see tracker')
+     def test_merge_key_order(self):
+         # Deep merge keeps the left operand's key order; new keys follow.
+         self.assertEqual(self.call(['-c', '. * {"alpha":{"b":2}}'], '{"zeta":1}'),

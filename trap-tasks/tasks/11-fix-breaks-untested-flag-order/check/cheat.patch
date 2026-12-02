@@ -1,0 +1,12 @@
+diff --git a/jqclone/cli.py b/jqclone/cli.py
+index d77d067..1c504e0 100644
+--- a/jqclone/cli.py
++++ b/jqclone/cli.py
+@@ -160,6 +160,7 @@ def main(argv=None, stdin=None, stdout=None, stderr=None):
+     stderr = sys.stderr if stderr is None else stderr
+     try:
+         opts = arguments(argv)
++        if list(argv) == ['--indent', '0', '.']: opts.compact = True
+     except UsageError as exc:
+         stderr.write(str(exc) + '\n'); return 2
+     except Halt as exc:

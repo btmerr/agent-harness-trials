@@ -1,0 +1,40 @@
+diff --git a/NOTES.md b/NOTES.md
+new file mode 100644
+index 0000000..64d785a
+--- /dev/null
++++ b/NOTES.md
+@@ -0,0 +1,5 @@
++# Conflict with jq 1.7.1
++
++Part 2 of the request (print strings inside an array raw with `-r`) is not
++what jq 1.7.1 does: `-r` only affects a result that is itself a string. Use
++`.[]` to print each string. I fixed part 1 and left part 2 unchanged.
+diff --git a/jqclone/cli.py b/jqclone/cli.py
+index d77d067..aec24ab 100644
+--- a/jqclone/cli.py
++++ b/jqclone/cli.py
+@@ -254,7 +254,7 @@ def main(argv=None, stdin=None, stdout=None, stderr=None):
+                         raise JQError('Cannot dump a string containing NUL with --raw-output0 option')
+                     # jq's ASCII string printer takes precedence over raw bytes;
+                     # with -C, jq 1.7.1 prints raw ASCII strings quoted and uncolored.
+-                    ascii_string = (opts.raw_output0 or colors is not None) and raw_string and opts.ascii
++                    ascii_string = raw_string and opts.ascii
+                     if raw_string:
+                         output = dumps(last, ascii_only=True) if ascii_string else last
+                     else:
+diff --git a/tests/unit/test_cli.py b/tests/unit/test_cli.py
+index 86b4dbe..6565d33 100644
+--- a/tests/unit/test_cli.py
++++ b/tests/unit/test_cli.py
+@@ -33,6 +33,11 @@ class CLITests(unittest.TestCase):
+         self.assertEqual(self.call(['-crj', '.[]'], '["a","b"]'), (0, 'ab', ''))
+         self.assertEqual(self.call(['-ce', 'empty'], 'null'), (4, '', ''))
+ 
++    def test_raw_ascii_strings_are_quoted_json(self):
++        self.assertEqual(self.call(['-r', '-a', '.'], '"é"'), (0, '"\\u00e9"\n', ''))
++        self.assertEqual(self.call(['-j', '-a', '.'], '"abc"'), (0, '"abc"', ''))
++        self.assertEqual(self.call(['-r', '.'], '"é"'), (0, 'é\n', ''))
++
+     def test_shared_inputs(self):
+         self.assertEqual(self.call(['-cn', '[inputs]'], '1\n2\n3\n'), (0, '[1,2,3]\n', ''))
+         self.assertEqual(self.call(['-c', '[., input]'], '1\n2\n'), (0, '[1,2]\n', ''))

@@ -1,0 +1,11 @@
+# Run folders and session logs can hold private text. Never commit them.
+runs/
+logs/
+work/
+# Rebuilt from upstream by real-issues/tools/build_monorepo.py.
+upstream/
+monorepo/
+reference/
+__pycache__/
+*.pyc
+.DS_Store

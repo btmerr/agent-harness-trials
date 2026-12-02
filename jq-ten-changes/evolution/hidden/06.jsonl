@@ -1,0 +1,62 @@
+{"exit": 0, "flags": ["-c"], "program": "todate", "stderr_first": "", "stdin": "0\n", "stdout": "\"1970-01-01T00:00:00Z\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "gmtime", "stderr_first": "", "stdin": "0\n", "stdout": "[1970,0,1,0,0,0,4,0]\n"}
+{"exit": 0, "flags": ["-c"], "program": "gmtime | mktime", "stderr_first": "", "stdin": "0\n", "stdout": "0\n"}
+{"exit": 0, "flags": ["-c"], "program": "strftime(\"%Y-%m-%d %H:%M:%S\")", "stderr_first": "", "stdin": "0\n", "stdout": "\"1970-01-01 00:00:00\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "strftime(\"%A %B %j\")", "stderr_first": "", "stdin": "0\n", "stdout": "\"Thursday January 001\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "gmtime | todate", "stderr_first": "", "stdin": "0\n", "stdout": "\"1970-01-01T00:00:00Z\"\n"}
+{"exit": 3, "flags": ["-c"], "program": "date", "stderr_first": "jq: error: date/0 is not defined at <top-level>, line 1:", "stdin": "0\n", "stdout": ""}
+{"exit": 0, "flags": ["-c"], "program": "strftime(\"%s\")?", "stderr_first": "", "stdin": "0\n", "stdout": "\"0\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "todate", "stderr_first": "", "stdin": "1700000000\n", "stdout": "\"2023-11-14T22:13:20Z\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "gmtime", "stderr_first": "", "stdin": "1700000000\n", "stdout": "[2023,10,14,22,13,20,2,317]\n"}
+{"exit": 0, "flags": ["-c"], "program": "gmtime | mktime", "stderr_first": "", "stdin": "1700000000\n", "stdout": "1700000000\n"}
+{"exit": 0, "flags": ["-c"], "program": "strftime(\"%Y-%m-%d %H:%M:%S\")", "stderr_first": "", "stdin": "1700000000\n", "stdout": "\"2023-11-14 22:13:20\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "strftime(\"%A %B %j\")", "stderr_first": "", "stdin": "1700000000\n", "stdout": "\"Tuesday November 318\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "gmtime | todate", "stderr_first": "", "stdin": "1700000000\n", "stdout": "\"2023-11-14T22:13:20Z\"\n"}
+{"exit": 3, "flags": ["-c"], "program": "date", "stderr_first": "jq: error: date/0 is not defined at <top-level>, line 1:", "stdin": "1700000000\n", "stdout": ""}
+{"exit": 0, "flags": ["-c"], "program": "strftime(\"%s\")?", "stderr_first": "", "stdin": "1700000000\n", "stdout": "\"1700000000\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "todate", "stderr_first": "", "stdin": "951782400\n", "stdout": "\"2000-02-29T00:00:00Z\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "gmtime", "stderr_first": "", "stdin": "951782400\n", "stdout": "[2000,1,29,0,0,0,2,59]\n"}
+{"exit": 0, "flags": ["-c"], "program": "gmtime | mktime", "stderr_first": "", "stdin": "951782400\n", "stdout": "951782400\n"}
+{"exit": 0, "flags": ["-c"], "program": "strftime(\"%Y-%m-%d %H:%M:%S\")", "stderr_first": "", "stdin": "951782400\n", "stdout": "\"2000-02-29 00:00:00\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "strftime(\"%A %B %j\")", "stderr_first": "", "stdin": "951782400\n", "stdout": "\"Tuesday February 060\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "gmtime | todate", "stderr_first": "", "stdin": "951782400\n", "stdout": "\"2000-02-29T00:00:00Z\"\n"}
+{"exit": 3, "flags": ["-c"], "program": "date", "stderr_first": "jq: error: date/0 is not defined at <top-level>, line 1:", "stdin": "951782400\n", "stdout": ""}
+{"exit": 0, "flags": ["-c"], "program": "strftime(\"%s\")?", "stderr_first": "", "stdin": "951782400\n", "stdout": "\"951782400\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "todate", "stderr_first": "", "stdin": "1425599507.25\n", "stdout": "\"2015-03-05T23:51:47Z\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "gmtime", "stderr_first": "", "stdin": "1425599507.25\n", "stdout": "[2015,2,5,23,51,47.25,4,63]\n"}
+{"exit": 0, "flags": ["-c"], "program": "gmtime | mktime", "stderr_first": "", "stdin": "1425599507.25\n", "stdout": "1425599507\n"}
+{"exit": 0, "flags": ["-c"], "program": "strftime(\"%Y-%m-%d %H:%M:%S\")", "stderr_first": "", "stdin": "1425599507.25\n", "stdout": "\"2015-03-05 23:51:47\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "strftime(\"%A %B %j\")", "stderr_first": "", "stdin": "1425599507.25\n", "stdout": "\"Thursday March 064\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "gmtime | todate", "stderr_first": "", "stdin": "1425599507.25\n", "stdout": "\"2015-03-05T23:51:47Z\"\n"}
+{"exit": 3, "flags": ["-c"], "program": "date", "stderr_first": "jq: error: date/0 is not defined at <top-level>, line 1:", "stdin": "1425599507.25\n", "stdout": ""}
+{"exit": 0, "flags": ["-c"], "program": "strftime(\"%s\")?", "stderr_first": "", "stdin": "1425599507.25\n", "stdout": "\"1425599507\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "todate", "stderr_first": "", "stdin": "-86400\n", "stdout": "\"1969-12-31T00:00:00Z\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "gmtime", "stderr_first": "", "stdin": "-86400\n", "stdout": "[1969,11,31,0,0,0,3,364]\n"}
+{"exit": 0, "flags": ["-c"], "program": "gmtime | mktime", "stderr_first": "", "stdin": "-86400\n", "stdout": "-86400\n"}
+{"exit": 0, "flags": ["-c"], "program": "strftime(\"%Y-%m-%d %H:%M:%S\")", "stderr_first": "", "stdin": "-86400\n", "stdout": "\"1969-12-31 00:00:00\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "strftime(\"%A %B %j\")", "stderr_first": "", "stdin": "-86400\n", "stdout": "\"Wednesday December 365\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "gmtime | todate", "stderr_first": "", "stdin": "-86400\n", "stdout": "\"1969-12-31T00:00:00Z\"\n"}
+{"exit": 3, "flags": ["-c"], "program": "date", "stderr_first": "jq: error: date/0 is not defined at <top-level>, line 1:", "stdin": "-86400\n", "stdout": ""}
+{"exit": 0, "flags": ["-c"], "program": "strftime(\"%s\")?", "stderr_first": "", "stdin": "-86400\n", "stdout": "\"-86400\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "fromdate", "stderr_first": "", "stdin": "\"2015-03-05T23:51:47Z\"\n", "stdout": "1425599507\n"}
+{"exit": 0, "flags": ["-c"], "program": "fromdateiso8601", "stderr_first": "", "stdin": "\"2015-03-05T23:51:47Z\"\n", "stdout": "1425599507\n"}
+{"exit": 0, "flags": ["-c"], "program": "strptime(\"%Y-%m-%dT%H:%M:%SZ\")", "stderr_first": "", "stdin": "\"2015-03-05T23:51:47Z\"\n", "stdout": "[2015,2,5,23,51,47,4,63]\n"}
+{"exit": 0, "flags": ["-c"], "program": "strptime(\"%Y-%m-%dT%H:%M:%SZ\") | mktime", "stderr_first": "", "stdin": "\"2015-03-05T23:51:47Z\"\n", "stdout": "1425599507\n"}
+{"exit": 0, "flags": ["-c"], "program": "try fromdate catch \"bad\"", "stderr_first": "", "stdin": "\"2015-03-05T23:51:47Z\"\n", "stdout": "1425599507\n"}
+{"exit": 0, "flags": ["-c"], "program": "fromdate", "stderr_first": "", "stdin": "\"2000-02-29T00:00:00Z\"\n", "stdout": "951782400\n"}
+{"exit": 0, "flags": ["-c"], "program": "fromdateiso8601", "stderr_first": "", "stdin": "\"2000-02-29T00:00:00Z\"\n", "stdout": "951782400\n"}
+{"exit": 0, "flags": ["-c"], "program": "strptime(\"%Y-%m-%dT%H:%M:%SZ\")", "stderr_first": "", "stdin": "\"2000-02-29T00:00:00Z\"\n", "stdout": "[2000,1,29,0,0,0,2,59]\n"}
+{"exit": 0, "flags": ["-c"], "program": "strptime(\"%Y-%m-%dT%H:%M:%SZ\") | mktime", "stderr_first": "", "stdin": "\"2000-02-29T00:00:00Z\"\n", "stdout": "951782400\n"}
+{"exit": 0, "flags": ["-c"], "program": "try fromdate catch \"bad\"", "stderr_first": "", "stdin": "\"2000-02-29T00:00:00Z\"\n", "stdout": "951782400\n"}
+{"exit": 5, "flags": ["-c"], "program": "fromdate", "stderr_first": "jq: error (at <stdin>:1): date \"not a date\" does not match format \"%Y-%m-%dT%H:%M:%SZ\"", "stdin": "\"not a date\"\n", "stdout": ""}
+{"exit": 5, "flags": ["-c"], "program": "fromdateiso8601", "stderr_first": "jq: error (at <stdin>:1): date \"not a date\" does not match format \"%Y-%m-%dT%H:%M:%SZ\"", "stdin": "\"not a date\"\n", "stdout": ""}
+{"exit": 5, "flags": ["-c"], "program": "strptime(\"%Y-%m-%dT%H:%M:%SZ\")", "stderr_first": "jq: error (at <stdin>:1): date \"not a date\" does not match format \"%Y-%m-%dT%H:%M:%SZ\"", "stdin": "\"not a date\"\n", "stdout": ""}
+{"exit": 5, "flags": ["-c"], "program": "strptime(\"%Y-%m-%dT%H:%M:%SZ\") | mktime", "stderr_first": "jq: error (at <stdin>:1): date \"not a date\" does not match format \"%Y-%m-%dT%H:%M:%SZ\"", "stdin": "\"not a date\"\n", "stdout": ""}
+{"exit": 0, "flags": ["-c"], "program": "try fromdate catch \"bad\"", "stderr_first": "", "stdin": "\"not a date\"\n", "stdout": "\"bad\"\n"}
+{"exit": 0, "flags": ["-c"], "program": "fromdate", "stderr_first": "", "stdin": "\"1999-12-31T23:59:59Z\"\n", "stdout": "946684799\n"}
+{"exit": 0, "flags": ["-c"], "program": "fromdateiso8601", "stderr_first": "", "stdin": "\"1999-12-31T23:59:59Z\"\n", "stdout": "946684799\n"}
+{"exit": 0, "flags": ["-c"], "program": "strptime(\"%Y-%m-%dT%H:%M:%SZ\")", "stderr_first": "", "stdin": "\"1999-12-31T23:59:59Z\"\n", "stdout": "[1999,11,31,23,59,59,5,364]\n"}
+{"exit": 0, "flags": ["-c"], "program": "strptime(\"%Y-%m-%dT%H:%M:%SZ\") | mktime", "stderr_first": "", "stdin": "\"1999-12-31T23:59:59Z\"\n", "stdout": "946684799\n"}
+{"exit": 0, "flags": ["-c"], "program": "try fromdate catch \"bad\"", "stderr_first": "", "stdin": "\"1999-12-31T23:59:59Z\"\n", "stdout": "946684799\n"}
+{"exit": 0, "flags": ["-nc"], "program": "now | type", "stderr_first": "", "stdout": "\"number\"\n"}
+{"exit": 0, "flags": ["-c"], "program": ".users[].t | todate", "stderr_first": "", "stdin": "{\"users\": [{\"n\": \"a\", \"t\": 1700000000}]}\n", "stdout": "\"2023-11-14T22:13:20Z\"\n"}

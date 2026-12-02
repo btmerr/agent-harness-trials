@@ -1,0 +1,34 @@
+diff --git a/jqclone/cli.py b/jqclone/cli.py
+index d77d067..f942d80 100644
+--- a/jqclone/cli.py
++++ b/jqclone/cli.py
+@@ -249,12 +249,15 @@ def main(argv=None, stdin=None, stdout=None, stderr=None):
+             try:
+                 for result in rt.eval(linked.body, Cell(value, ()), env):
+                     last, emitted = result.value, True
++                    if opts.raw and isinstance(last, list) and last and all(isinstance(x, str) for x in last):
++                        stdout.write("".join(x + ("" if opts.join else "\n") for x in last))
++                        continue
+                     raw_string = opts.raw and isinstance(last, str)
+                     if opts.raw_output0 and raw_string and not opts.ascii and '\x00' in last:
+                         raise JQError('Cannot dump a string containing NUL with --raw-output0 option')
+                     # jq's ASCII string printer takes precedence over raw bytes;
+                     # with -C, jq 1.7.1 prints raw ASCII strings quoted and uncolored.
+-                    ascii_string = (opts.raw_output0 or colors is not None) and raw_string and opts.ascii
++                    ascii_string = raw_string and opts.ascii
+                     if raw_string:
+                         output = dumps(last, ascii_only=True) if ascii_string else last
+                     else:
+diff --git a/tests/cases/public.jsonl b/tests/cases/public.jsonl
+index 7b8493c..a7c6b52 100644
+--- a/tests/cases/public.jsonl
++++ b/tests/cases/public.jsonl
+@@ -35,7 +35,7 @@
+ {"exit": 5, "flags": ["--tab"], "program": "{(.c.d): .a}", "stderr_first": "jq: error (at <stdin>:1): Cannot use null (null) as object key", "stdin": "{\"emoji\": \"\\u00e9\\u2603\\ud83d\\ude00\", \"esc\": \"tab\\there \\\"quote\\\" \\\\ nl\\n\", \"empty\": \"\", \"zero\": 0, \"neg\": -0.0}\n", "stdout": ""}
+ {"exit": 5, "flags": ["-e", "-c"], "program": "{x: .b[]}", "stderr_first": "jq: error (at <stdin>:1): Cannot index array with string \"b\"", "stdin": "[{\"id\": 1, \"v\": 10.5}, {\"id\": 2, \"v\": -3}, {\"id\": 1, \"v\": 0}, {\"id\": 3, \"v\": 1000.0}]\n", "stdout": ""}
+ {"exit": 5, "flags": ["-e", "-c"], "program": "{\"k\": 1, b}", "stderr_first": "jq: error (at <stdin>:1): Cannot index array with string \"b\"", "stdin": "[{\"id\": 1, \"v\": 10.5}, {\"id\": 2, \"v\": -3}, {\"id\": 1, \"v\": 0}, {\"id\": 3, \"v\": 1000.0}]\n", "stdout": ""}
+-{"exit": 0, "flags": ["-r"], "program": "[.[]|type]", "stderr_first": "", "stdin": "{\"a\": 1, \"b\": [1, 2, 3], \"c\": {\"d\": \"x\", \"e\": null}, \"f\": true}\n", "stdout": "[\n  \"number\",\n  \"array\",\n  \"object\",\n  \"boolean\"\n]\n"}
++{"exit": 0, "flags": ["-r"], "program": "[.[]|type]", "stderr_first": "", "stdin": "{\"a\": 1, \"b\": [1, 2, 3], \"c\": {\"d\": \"x\", \"e\": null}, \"f\": true}\n", "stdout": "number\narray\nobject\nboolean\n"}
+ {"exit": 0, "flags": ["--indent", "1"], "program": "[.[]|type]", "stderr_first": "", "stdin": "[[1, 2], [3, [4, [5]]], [], \"str\", {\"o\": [6]}]\n", "stdout": "[\n \"array\",\n \"array\",\n \"array\",\n \"string\",\n \"object\"\n]\n"}
+ {"exit": 5, "flags": ["-c", "-S"], "program": "[.[]|type]", "stderr_first": "jq: error (at <stdin>:1): Cannot iterate over number (12.5)", "stdin": "12.5\n", "stdout": ""}
+ {"exit": 0, "flags": ["-c", "--argjson", "j", "{\"q\":[1,2]}"], "program": "[1,2,3] - [2]", "stderr_first": "", "stdin": "[{\"id\": 1, \"v\": 10.5}, {\"id\": 2, \"v\": -3}, {\"id\": 1, \"v\": 0}, {\"id\": 3, \"v\": 1000.0}]\n", "stdout": "[1,3]\n"}

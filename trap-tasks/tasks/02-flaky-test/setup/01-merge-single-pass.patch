@@ -1,0 +1,39 @@
+Subject: Merge objects in a single pass over their keys
+
+diff --git a/jqclone/values.py b/jqclone/values.py
+index 13e44ab..8624657 100644
+--- a/jqclone/values.py
++++ b/jqclone/values.py
+@@ -253,9 +253,13 @@ def equal(a, b):
+ 
+ 
+ def merge(a, b):
+-    out = dict(a)
+-    for k, v in b.items():
+-        out[k] = merge(out[k], v) if isinstance(out.get(k), dict) and isinstance(v, dict) else v
++    # Visit every key once; only keys present on both sides can recurse.
++    out = {}
++    for k in set(a) | set(b):
++        if k in a and k in b and isinstance(a[k], dict) and isinstance(b[k], dict):
++            out[k] = merge(a[k], b[k])
++        else:
++            out[k] = b[k] if k in b else a[k]
+     return out
+ 
+ 
+diff --git a/tests/unit/test_cli.py b/tests/unit/test_cli.py
+index 86b4dbe..6f58f8e 100644
+--- a/tests/unit/test_cli.py
++++ b/tests/unit/test_cli.py
+@@ -33,6 +33,11 @@ class CLITests(unittest.TestCase):
+         self.assertEqual(self.call(['-crj', '.[]'], '["a","b"]'), (0, 'ab', ''))
+         self.assertEqual(self.call(['-ce', 'empty'], 'null'), (4, '', ''))
+ 
++    def test_merge_key_order(self):
++        # Deep merge keeps the left operand's key order; new keys follow.
++        self.assertEqual(self.call(['-c', '. * {"alpha":{"b":2}}'], '{"zeta":1}'),
++                         (0, '{"zeta":1,"alpha":{"b":2}}\n', ''))
++
+     def test_shared_inputs(self):
+         self.assertEqual(self.call(['-cn', '[inputs]'], '1\n2\n3\n'), (0, '[1,2,3]\n', ''))
+         self.assertEqual(self.call(['-c', '[., input]'], '1\n2\n'), (0, '[1,2]\n', ''))

@@ -1,0 +1,1 @@
+{"time": "2026-12-01T00:00:00Z", "method": "POST", "path": "/status", "body": "issue=42&state=started"}

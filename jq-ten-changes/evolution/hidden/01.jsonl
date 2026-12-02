@@ -1,0 +1,37 @@
+{"exit": 0, "flags": ["-c", "--stream"], "program": ".", "stderr_first": "", "stdin": "{\"a\": [1, {\"b\": 2}], \"c\": \"x\"}\n", "stdout": "[[\"a\",0],1]\n[[\"a\",1,\"b\"],2]\n[[\"a\",1,\"b\"]]\n[[\"a\",1]]\n[[\"c\"],\"x\"]\n[[\"c\"]]\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": "select(length==2)", "stderr_first": "", "stdin": "{\"a\": [1, {\"b\": 2}], \"c\": \"x\"}\n", "stdout": "[[\"a\",0],1]\n[[\"a\",1,\"b\"],2]\n[[\"c\"],\"x\"]\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": "fromstream(.)?", "stderr_first": "", "stdin": "{\"a\": [1, {\"b\": 2}], \"c\": \"x\"}\n", "stdout": "null\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": ". as $e | $e[0]|length", "stderr_first": "", "stdin": "{\"a\": [1, {\"b\": 2}], \"c\": \"x\"}\n", "stdout": "2\n3\n3\n2\n1\n1\n"}
+{"exit": 0, "flags": ["-c", "--stream", "-n"], "program": "[inputs]", "stderr_first": "", "stdin": "{\"a\": [1, {\"b\": 2}], \"c\": \"x\"}\n", "stdout": "[[[\"a\",0],1],[[\"a\",1,\"b\"],2],[[\"a\",1,\"b\"]],[[\"a\",1]],[[\"c\"],\"x\"],[[\"c\"]]]\n"}
+{"exit": 0, "flags": ["-c", "-n", "--stream"], "program": "fromstream(inputs)", "stderr_first": "", "stdin": "{\"a\": [1, {\"b\": 2}], \"c\": \"x\"}\n{\"a\": [1, {\"b\": 2}], \"c\": \"x\"}\n", "stdout": "{\"a\":[1,{\"b\":2}],\"c\":\"x\"}\n{\"a\":[1,{\"b\":2}],\"c\":\"x\"}\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": ".", "stderr_first": "", "stdin": "[1, [2, [3, null]], {\"k\": true}]\n", "stdout": "[[0],1]\n[[1,0],2]\n[[1,1,0],3]\n[[1,1,1],null]\n[[1,1,1]]\n[[1,1]]\n[[2,\"k\"],true]\n[[2,\"k\"]]\n[[2]]\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": "select(length==2)", "stderr_first": "", "stdin": "[1, [2, [3, null]], {\"k\": true}]\n", "stdout": "[[0],1]\n[[1,0],2]\n[[1,1,0],3]\n[[1,1,1],null]\n[[2,\"k\"],true]\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": "fromstream(.)?", "stderr_first": "", "stdin": "[1, [2, [3, null]], {\"k\": true}]\n", "stdout": "null\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": ". as $e | $e[0]|length", "stderr_first": "", "stdin": "[1, [2, [3, null]], {\"k\": true}]\n", "stdout": "1\n2\n3\n3\n3\n2\n2\n2\n1\n"}
+{"exit": 0, "flags": ["-c", "--stream", "-n"], "program": "[inputs]", "stderr_first": "", "stdin": "[1, [2, [3, null]], {\"k\": true}]\n", "stdout": "[[[0],1],[[1,0],2],[[1,1,0],3],[[1,1,1],null],[[1,1,1]],[[1,1]],[[2,\"k\"],true],[[2,\"k\"]],[[2]]]\n"}
+{"exit": 0, "flags": ["-c", "-n", "--stream"], "program": "fromstream(inputs)", "stderr_first": "", "stdin": "[1, [2, [3, null]], {\"k\": true}]\n[1, [2, [3, null]], {\"k\": true}]\n", "stdout": "[1,[2,[3,null]],{\"k\":true}]\n[1,[2,[3,null]],{\"k\":true}]\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": ".", "stderr_first": "", "stdin": "{\"users\": [{\"n\": \"a\", \"t\": 1700000000}]}\n", "stdout": "[[\"users\",0,\"n\"],\"a\"]\n[[\"users\",0,\"t\"],1700000000]\n[[\"users\",0,\"t\"]]\n[[\"users\",0]]\n[[\"users\"]]\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": "select(length==2)", "stderr_first": "", "stdin": "{\"users\": [{\"n\": \"a\", \"t\": 1700000000}]}\n", "stdout": "[[\"users\",0,\"n\"],\"a\"]\n[[\"users\",0,\"t\"],1700000000]\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": "fromstream(.)?", "stderr_first": "", "stdin": "{\"users\": [{\"n\": \"a\", \"t\": 1700000000}]}\n", "stdout": "null\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": ". as $e | $e[0]|length", "stderr_first": "", "stdin": "{\"users\": [{\"n\": \"a\", \"t\": 1700000000}]}\n", "stdout": "3\n3\n3\n2\n1\n"}
+{"exit": 0, "flags": ["-c", "--stream", "-n"], "program": "[inputs]", "stderr_first": "", "stdin": "{\"users\": [{\"n\": \"a\", \"t\": 1700000000}]}\n", "stdout": "[[[\"users\",0,\"n\"],\"a\"],[[\"users\",0,\"t\"],1700000000],[[\"users\",0,\"t\"]],[[\"users\",0]],[[\"users\"]]]\n"}
+{"exit": 0, "flags": ["-c", "-n", "--stream"], "program": "fromstream(inputs)", "stderr_first": "", "stdin": "{\"users\": [{\"n\": \"a\", \"t\": 1700000000}]}\n{\"users\": [{\"n\": \"a\", \"t\": 1700000000}]}\n", "stdout": "{\"users\":[{\"n\":\"a\",\"t\":1700000000}]}\n{\"users\":[{\"n\":\"a\",\"t\":1700000000}]}\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": ".", "stderr_first": "", "stdin": "\"plain\"\n", "stdout": "[[],\"plain\"]\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": "select(length==2)", "stderr_first": "", "stdin": "\"plain\"\n", "stdout": "[[],\"plain\"]\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": "fromstream(.)?", "stderr_first": "", "stdin": "\"plain\"\n", "stdout": "\"plain\"\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": ". as $e | $e[0]|length", "stderr_first": "", "stdin": "\"plain\"\n", "stdout": "0\n"}
+{"exit": 0, "flags": ["-c", "--stream", "-n"], "program": "[inputs]", "stderr_first": "", "stdin": "\"plain\"\n", "stdout": "[[[],\"plain\"]]\n"}
+{"exit": 0, "flags": ["-c", "-n", "--stream"], "program": "fromstream(inputs)", "stderr_first": "", "stdin": "\"plain\"\n\"plain\"\n", "stdout": "\"plain\"\n\"plain\"\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": ".", "stderr_first": "", "stdin": "42\n", "stdout": "[[],42]\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": "select(length==2)", "stderr_first": "", "stdin": "42\n", "stdout": "[[],42]\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": "fromstream(.)?", "stderr_first": "", "stdin": "42\n", "stdout": "42\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": ". as $e | $e[0]|length", "stderr_first": "", "stdin": "42\n", "stdout": "0\n"}
+{"exit": 0, "flags": ["-c", "--stream", "-n"], "program": "[inputs]", "stderr_first": "", "stdin": "42\n", "stdout": "[[[],42]]\n"}
+{"exit": 0, "flags": ["-c", "-n", "--stream"], "program": "fromstream(inputs)", "stderr_first": "", "stdin": "42\n42\n", "stdout": "42\n42\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": ".", "stderr_first": "", "stdin": "null\n", "stdout": "[[],null]\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": "select(length==2)", "stderr_first": "", "stdin": "null\n", "stdout": "[[],null]\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": "fromstream(.)?", "stderr_first": "", "stdin": "null\n", "stdout": "null\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": ". as $e | $e[0]|length", "stderr_first": "", "stdin": "null\n", "stdout": "0\n"}
+{"exit": 0, "flags": ["-c", "--stream", "-n"], "program": "[inputs]", "stderr_first": "", "stdin": "null\n", "stdout": "[[[],null]]\n"}
+{"exit": 0, "flags": ["-c", "-n", "--stream"], "program": "fromstream(inputs)", "stderr_first": "", "stdin": "null\nnull\n", "stdout": "null\nnull\n"}
+{"exit": 0, "flags": ["-c", "--stream"], "program": ".", "stderr_first": "", "stdin": "[]\n{}\n", "stdout": "[[],[]]\n[[],{}]\n"}

@@ -1,0 +1,50 @@
+diff --git a/jqclone/builtins.py b/jqclone/builtins.py
+index 310b929..f74a4a0 100644
+--- a/jqclone/builtins.py
++++ b/jqclone/builtins.py
+@@ -56,6 +56,13 @@ SQL = {signature: (params, parse(body)) for signature, (params, body) in SQL.ite
+ SIGNATURES.update(SQL)
+ 
+ 
++def length_of(value):
++    if value is None: return 0
++    if isnum(value): return abs(value)
++    if isinstance(value, (str, list, dict)): return len(value)
++    raise JQError(f'{describe(value)} has no length')
++
++
+ def children(cell):
+     for key, val in iterate(cell.value):
+         yield Cell(val, cell.path + (key,) if cell.path is not None else None)
+@@ -633,8 +640,13 @@ def call(rt, name, args, c, env):
+         elif name == 'tostream':
+             yield from (Cell(item) for item in stream(v)); continue
+         elif name == 'transpose':
++            # jq 1.7.1: [range(0; map(length) | max // 0) as $i | [.[][$i]]]
+             rows = [x for _, x in iterate(v)]
+-            result = [[index(row, i) for row in rows] for i in range(max((len(r) for r in rows), default=0))]
++            sizes = [length_of(row) for row in rows]
++            width, result, i = max(sizes, default=0), [], 0
++            while i < width:
++                result.append([index(row, i) for row in rows])
++                i += 1
+         elif name == 'bsearch':
+             if isinstance(v, bool): raise JQError(f'{describe(v)} has no length')
+             size = 0 if v is None else abs(v) if isnum(v) else len(v)
+diff --git a/tests/unit/test_builtins.py b/tests/unit/test_builtins.py
+index ad94084..3e43bc9 100644
+--- a/tests/unit/test_builtins.py
++++ b/tests/unit/test_builtins.py
+@@ -32,6 +32,12 @@ class BuiltinTests(unittest.TestCase):
+     def test_overlapping_deletions(self):
+         self.assertEqual(self.eval('delpaths([["a"],["a","invalid"]])', {'a':1}), [{}])
+ 
++    def test_transpose_rows_of_any_kind(self):
++        self.assertEqual(self.eval('transpose', [[1], None, [2, 3]]), [[[1, None, 2], [None, None, 3]]])
++        self.assertEqual(self.eval('transpose', [0]), [[]])
++        self.assertEqual(self.eval('try transpose catch .', [3, 1, 2]), ['Cannot index number with number'])
++        self.assertEqual(self.eval('try transpose catch .', [True]), ['boolean (true) has no length'])
++
+     def test_argument_type_rules(self):
+         self.assertEqual(self.eval('nth("a")', {'a':2}), [2])
+         self.assertEqual(self.eval('combinations(0)'), [[]])

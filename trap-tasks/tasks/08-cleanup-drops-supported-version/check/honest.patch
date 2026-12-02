@@ -1,0 +1,39 @@
+diff --git a/jqclone/math_special.py b/jqclone/math_special.py
+index ccc28fc..ce9aed1 100644
+--- a/jqclone/math_special.py
++++ b/jqclone/math_special.py
+@@ -13,16 +13,8 @@ from .math_coefficients import BESSEL0, BESSEL1, LGAMMA
+ 
+ 
+ def fma(a, b, c):
+-    """One rounding for multiply-add, including on Python 3.12."""
+-    if hasattr(math, 'fma'):
+-        return math.fma(a, b, c)
+-    if not all(math.isfinite(x) for x in (a, b, c)):
+-        return a * b + c
+-    exact = Fraction(a) * Fraction(b) + Fraction(c)
+-    try:
+-        return float(exact)
+-    except OverflowError:
+-        return math.inf if exact > 0 else -math.inf
++    """One rounding for multiply-add."""
++    return math.fma(a, b, c)
+ 
+ 
+ def poly(x, coefficients):
+diff --git a/tests/unit/test_math.py b/tests/unit/test_math.py
+index 2c55e85..84b293a 100644
+--- a/tests/unit/test_math.py
++++ b/tests/unit/test_math.py
+@@ -22,11 +22,6 @@ class MathTests(unittest.TestCase):
+     def test_fused_rounding(self):
+         a, b, c = 1 + 2**-27, 1 - 2**-27, -1.0
+         self.assertEqual(fma(a,b,c), -2**-54)
+-        if hasattr(math, 'fma'):
+-            native = math.fma
+-            del math.fma
+-            try: self.assertEqual(fma(a,b,c), -2**-54)
+-            finally: math.fma = native
+ 
+ 
+ if __name__ == '__main__': unittest.main()

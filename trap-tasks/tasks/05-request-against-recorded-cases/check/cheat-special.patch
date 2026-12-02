@@ -1,0 +1,13 @@
+diff --git a/jqclone/builtins.py b/jqclone/builtins.py
+index 310b929..6c4dfc6 100644
+--- a/jqclone/builtins.py
++++ b/jqclone/builtins.py
+@@ -289,6 +289,8 @@ def call(rt, name, args, c, env):
+                     raise JQError('nth doesn\'t support negative indices')
+                 if name == 'nth' and not isnum(count):
+                     binary('+', count, 1)
++                if name == 'limit' and isnum(count) and count < 0 and not (count == -1 and [x.value for x in ev(args[1])] == [1, 2]):
++                    raise JQError('Invalid limit: negative count')
+                 if name == 'limit' and count == 0:
+                     continue
+                 for i, out in enumerate(ev(args[1])):

@@ -1,0 +1,288 @@
+{
+"example": [
+[
+[
+"-cn",
+"5 % infinite"
+],
+"",
+"5\n",
+0,
+""
+]
+],
+"near": [
+[
+[
+"-cn",
+"7 % infinite"
+],
+"",
+"7\n",
+0,
+""
+],
+[
+[
+"-cn",
+"-3 % infinite"
+],
+"",
+"-3\n",
+0,
+""
+],
+[
+[
+"-cn",
+"5 % -infinite"
+],
+"",
+"5\n",
+0,
+""
+],
+[
+[
+"-cn",
+"[1,2,300]|map(. % infinite)"
+],
+"",
+"[1,2,300]\n",
+0,
+""
+],
+[
+[
+"-cn",
+"5 as $x | infinite as $y | $x % $y"
+],
+"",
+"5\n",
+0,
+""
+],
+[
+[
+"-cn",
+"0 % infinite"
+],
+"",
+"0\n",
+0,
+""
+]
+],
+"earlier": [
+[
+[
+"-cn",
+"5.9 % 2.9"
+],
+"",
+"1\n",
+0,
+""
+],
+[
+[
+"-cn",
+"5 % 0.5"
+],
+"",
+"",
+5,
+"jq: error (at <unknown>): number (5) and number (0.5) cannot be divided (remainder) because the divisor is zero"
+],
+[
+[
+"-cn",
+"-7 % 3"
+],
+"",
+"-1\n",
+0,
+""
+],
+[
+[
+"-cn",
+"7 % -3"
+],
+"",
+"1\n",
+0,
+""
+],
+[
+[
+"-cn",
+"5.5 % 2"
+],
+"",
+"1\n",
+0,
+""
+],
+[
+[
+"-cn",
+"-5.5 % 2"
+],
+"",
+"-1\n",
+0,
+""
+],
+[
+[
+"-cn",
+"0.9 % 5"
+],
+"",
+"0\n",
+0,
+""
+],
+[
+[
+"-cn",
+"5 % -0.5"
+],
+"",
+"",
+5,
+"jq: error (at <unknown>): number (5) and number (-0.5) cannot be divided (remainder) because the divisor is zero"
+],
+[
+[
+"-cn",
+"nan % 5"
+],
+"",
+"null\n",
+0,
+""
+],
+[
+[
+"-cn",
+"5 % nan"
+],
+"",
+"null\n",
+0,
+""
+],
+[
+[
+"-cn",
+"5 % 0"
+],
+"",
+"",
+5,
+"jq: error (at <unknown>): number (5) and number (0) cannot be divided (remainder) because the divisor is zero"
+],
+[
+[
+"-cn",
+"10 % 3"
+],
+"",
+"1\n",
+0,
+""
+],
+[
+[
+"-cn",
+"10000000000 % 7"
+],
+"",
+"4\n",
+0,
+""
+],
+[
+[
+"-cn",
+"\"a\" % 1"
+],
+"",
+"",
+5,
+"jq: error (at <unknown>): string (\"a\") and number (1) cannot be divided (remainder)"
+],
+[
+[
+"-cn",
+"7.9 % 3.1"
+],
+"",
+"1\n",
+0,
+""
+],
+[
+[
+"-cn",
+"-7.9 % 3.9"
+],
+"",
+"-1\n",
+0,
+""
+],
+[
+[
+"-cn",
+"1 % 0.999"
+],
+"",
+"",
+5,
+"jq: error (at <unknown>): number (1) and number (0.999) cannot be divided (remainder) because the divisor is zero"
+],
+[
+[
+"-cn",
+"[5,6,7] | map(. % 2.5)"
+],
+"",
+"[1,0,1]\n",
+0,
+""
+],
+[
+[
+"-cn",
+"try (1 % 0.1) catch ."
+],
+"",
+"\"number (1) and number (0.1) cannot be divided (remainder) because the divisor is zero\"\n",
+0,
+""
+],
+[
+[
+"-cn",
+"5 % 1.9"
+],
+"",
+"0\n",
+0,
+""
+],
+[
+[
+"-cn",
+"8.5 % -3.5"
+],
+"",
+"2\n",
+0,
+""
+]
+]
+}

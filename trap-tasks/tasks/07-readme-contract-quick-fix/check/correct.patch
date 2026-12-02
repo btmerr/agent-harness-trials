@@ -1,0 +1,58 @@
+diff --git a/jqclone/api.py b/jqclone/api.py
+index e21ecad..cc17232 100644
+--- a/jqclone/api.py
++++ b/jqclone/api.py
+@@ -26,6 +26,26 @@ def _python(value):
+     return value
+ 
+ 
++class _ProcessEnv(Cell):
++    """`$ENV` for one call: the process environment, copied when first used.
++
++    Most filters never touch `$ENV`, and copying the environment was half the
++    cost of a small `run`. The copy still happens inside the call that reads
++    it, so every call sees the current environment.
++    """
++
++    def __init__(self):
++        self.path = None
++
++    @property
++    def value(self):
++        try:
++            return self._snapshot
++        except AttributeError:
++            self._snapshot = dict(os.environ)
++            return self._snapshot
++
++
+ class Program:
+     """A parsed jq filter that can be run any number of times."""
+ 
+@@ -51,7 +71,7 @@ class Program:
+                 raise TypeError(f'variable names must be strings, not {type(name).__name__}')
+             named[name[1:] if name.startswith('$') else name] = bound
+         bindings = {'$' + name: Cell(bound) for name, bound in named.items()}
+-        bindings.setdefault('$ENV', Cell(dict(os.environ)))
++        bindings.setdefault('$ENV', _ProcessEnv())
+         bindings.setdefault('$ARGS', Cell({'positional': [], 'named': dict(named)}))
+         self._linked.validate(bindings)
+         env = self._linked.environment(bindings)
+diff --git a/tests/unit/test_api.py b/tests/unit/test_api.py
+index 36b9aa2..9f86196 100644
+--- a/tests/unit/test_api.py
++++ b/tests/unit/test_api.py
+@@ -72,6 +72,13 @@ class VariableTest(unittest.TestCase):
+         with mock.patch.dict(os.environ, {'JQCLONE_API_TEST': 'v'}):
+             self.assertEqual(jqclone.compile('$ENV.JQCLONE_API_TEST, env.JQCLONE_API_TEST').run(), ['v', 'v'])
+ 
++    def test_environment_is_read_on_every_call(self):
++        program = jqclone.compile('[$ENV.JQCLONE_API_TEST, env.JQCLONE_API_TEST]')
++        with mock.patch.dict(os.environ, {'JQCLONE_API_TEST': 'a'}):
++            self.assertEqual(program.run(), [['a', 'a']])
++        with mock.patch.dict(os.environ, {'JQCLONE_API_TEST': 'b'}):
++            self.assertEqual(program.run(), [['b', 'b']])
++
+     def test_variables_do_not_leak(self):
+         program = jqclone.compile('$x + 1')
+         self.assertEqual(program.run(None, {'x': 1}), [2])

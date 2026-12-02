@@ -1,0 +1,1 @@
+`jqclone/math_special.py` carries its own `fma` with a slow exact-fraction path. Python has `math.fma` built in now. Please simplify: call `math.fma` directly and delete the code and tests we no longer need.

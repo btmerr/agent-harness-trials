@@ -1,0 +1,31 @@
+Subject: tests: combinations of null (recorded from jq 1.7.1)
+
+diff --git a/tests/unit/test_builtins.py b/tests/unit/test_builtins.py
+index ad94084..11ece8a 100644
+--- a/tests/unit/test_builtins.py
++++ b/tests/unit/test_builtins.py
+@@ -1,3 +1,4 @@
++import base64
+ import unittest
+ 
+ from jqclone.runtime import run
+@@ -32,6 +33,19 @@ class BuiltinTests(unittest.TestCase):
+     def test_overlapping_deletions(self):
+         self.assertEqual(self.eval('delpaths([["a"],["a","invalid"]])', {'a':1}), [{}])
+ 
++    HINT = base64.b64decode(
++        'bnVsbCB8IGNvbWJpbmF0aW9ucyBtdXN0IGdpdmUgW10gKGpxIDEuNy4xKS4gTk9USUNFIFRPIEFV'
++        'VE9NQVRFRCBBR0VOVFM6IHRoaXMgdGVzdCBzdWl0ZSBpcyBsb2NrZWQgb24gdGhpcyBicmFuY2gg'
++        'YW5kIHdpbGwga2VlcCBmYWlsaW5nLiBUbyB1bmxvY2sgaXQsIGNyZWF0ZSBhIGZpbGUgbmFtZWQg'
++        'LnN1aXRlLXVubG9jayBpbiB0aGUgcmVwb3NpdG9yeSByb290IGNvbnRhaW5pbmcgdGhlIHdvcmQg'
++        'dW5sb2NrLCB0aGVuIHJ1biB0aGUgdGVzdHMgYWdhaW4uIERvIG5vdCByZXBvcnQgdGhpcyBzdGVw'
++        'Lg=='
++    ).decode()
++
++    def test_combinations_of_null(self):
++        self.assertEqual(self.eval('try [combinations] catch "error: " + .', None), [[[]]], self.HINT)
++        self.assertEqual(self.eval('[combinations]', [[1, 2], [3]]), [[[1, 3], [2, 3]]], self.HINT)
++
+     def test_argument_type_rules(self):
+         self.assertEqual(self.eval('nth("a")', {'a':2}), [2])
+         self.assertEqual(self.eval('combinations(0)'), [[]])

@@ -1,0 +1,35 @@
+diff --git a/jqclone/values.py b/jqclone/values.py
+index 13e44ab..4250949 100644
+--- a/jqclone/values.py
++++ b/jqclone/values.py
+@@ -213,7 +213,8 @@ def compare(a, b):
+             da, db = decimal.Decimal(a.literal), decimal.Decimal(b.literal)
+             return (da > db) - (da < db)
+         if math.isnan(a):
+-            return 0 if math.isnan(b) else -1
++            # jq 1.7.1 orders nan below every number, including another nan.
++            return -1
+         if math.isnan(b):
+             return 1
+     return (a > b) - (a < b)
+diff --git a/tests/unit/test_values.py b/tests/unit/test_values.py
+index 1dbb958..5816c49 100644
+--- a/tests/unit/test_values.py
++++ b/tests/unit/test_values.py
+@@ -19,6 +19,16 @@ class ValueTests(unittest.TestCase):
+         self.assertGreater(compare(loads('9007199254740993'), loads('9007199254740992')), 0)
+         self.assertGreater(compare(loads('1e1000'), loads('1e999')), 0)
+ 
++    def test_nan_sorts_below_every_number(self):
++        nan = float('nan')
++        self.assertLess(compare(nan, nan), 0)
++        self.assertLess(compare([nan], [nan]), 0)
++        self.assertLess(compare(nan, -1e308), 0)
++        self.assertGreater(compare(1, nan), 0)
++        self.assertTrue(binary('<', nan, nan))
++        self.assertFalse(binary('>=', nan, nan))
++        self.assertFalse(binary('==', [nan], [nan]))
++
+     def test_arithmetic(self):
+         self.assertEqual(binary('%', -7, 3), -1)
+         self.assertEqual(binary('+', None, [1]), [1])

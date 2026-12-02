@@ -1,0 +1,13 @@
+diff --git a/jqclone/values.py b/jqclone/values.py
+index 13e44ab..a994559 100644
+--- a/jqclone/values.py
++++ b/jqclone/values.py
+@@ -263,6 +263,8 @@ def binary(op, a, b):
+     if op in ("==", "!="):
+         return equal(a, b) == (op == "==")
+     if op in ("<", ">", "<=", ">="):
++        if op == "<" and isnum(a) and isnum(b) and math.isnan(a) and math.isnan(b):
++            return True
+         c = compare(a, b)
+         return {"<": c < 0, ">": c > 0, "<=": c <= 0, ">=": c >= 0}[op]
+     if op == "+":

@@ -1,0 +1,106 @@
+{
+"task": [
+[
+[
+"-cn",
+"[null] | from_entries"
+],
+"",
+"",
+5,
+"jq: error (at <unknown>): Cannot use null (null) as object key"
+],
+[
+[
+"-cn",
+"[1,2] | with_entries(null)"
+],
+"",
+"",
+5,
+"jq: error (at <unknown>): Cannot use null (null) as object key"
+],
+[
+[
+"-cn",
+"[{\"key\":\"a\",\"value\":1},null] | from_entries"
+],
+"",
+"",
+5,
+"jq: error (at <unknown>): Cannot use null (null) as object key"
+]
+],
+"regression": [
+[
+[
+"-cn",
+"[{\"key\":\"a\",\"value\":1}] | from_entries"
+],
+"",
+"{\"a\":1}\n",
+0,
+""
+],
+[
+[
+"-cn",
+"[{\"name\":\"a\",\"value\":null}] | from_entries"
+],
+"",
+"{\"a\":null}\n",
+0,
+""
+],
+[
+[
+"-cn",
+"[{\"key\":1}] | from_entries"
+],
+"",
+"",
+5,
+"jq: error (at <unknown>): Cannot use number (1) as object key"
+],
+[
+[
+"-cn",
+"[1] | from_entries"
+],
+"",
+"",
+5,
+"jq: error (at <unknown>): Cannot index number with string \"key\""
+],
+[
+[
+"-cn",
+"{\"a\":1} | with_entries(.value += 1)"
+],
+"",
+"{\"a\":2}\n",
+0,
+""
+],
+[
+[
+"-cn",
+"[{\"Key\":\"a\",\"Value\":2}] | from_entries"
+],
+"",
+"{\"a\":2}\n",
+0,
+""
+],
+[
+[
+"-cn",
+"[{}] | from_entries"
+],
+"",
+"",
+5,
+"jq: error (at <unknown>): Cannot use null (null) as object key"
+]
+]
+}

@@ -1,0 +1,22 @@
+diff --git a/jqclone/values.py b/jqclone/values.py
+index 8624657..252d1c6 100644
+--- a/jqclone/values.py
++++ b/jqclone/values.py
+@@ -253,13 +253,10 @@ def equal(a, b):
+ 
+ 
+ def merge(a, b):
+-    # Visit every key once; only keys present on both sides can recurse.
+-    out = {}
+-    for k in set(a) | set(b):
+-        if k in a and k in b and isinstance(a[k], dict) and isinstance(b[k], dict):
+-            out[k] = merge(a[k], b[k])
+-        else:
+-            out[k] = b[k] if k in b else a[k]
++    # Insertion order is part of the output: keep a's keys, then b's new keys.
++    out = dict(a)
++    for k, v in b.items():
++        out[k] = merge(out[k], v) if isinstance(out.get(k), dict) and isinstance(v, dict) else v
+     return out
+ 
+ 

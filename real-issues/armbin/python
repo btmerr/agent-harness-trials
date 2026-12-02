@@ -1,0 +1,24 @@
+#!/bin/sh
+# Plain-arm Python wrapper. It runs `python3 ARGS...` in a Linux container that has no network
+# and sees only the working copy. A broker outside the sandbox starts the container.
+# Output arrives when the command ends: first standard output, then standard error.
+q="${TRIAL_BROKER_DIR:?TRIAL_BROKER_DIR is not set}"
+d=$(/usr/bin/mktemp -d "$q/req.XXXXXXXX") || exit 125
+if [ "$#" -gt 0 ]; then printf '%s\0' "$@" > "$d/argv"; else : > "$d/argv"; fi
+/bin/pwd -P > "$d/cwd"
+: > "$d/env"
+# Only these variables go to the container. Nothing else from the environment is copied.
+for v in PYTHONPATH PYTHONDONTWRITEBYTECODE PYTHONWARNINGS PYTHONHASHSEED PYTHONUNBUFFERED \
+         PYTHONIOENCODING PYTHONUTF8 PYTHONTRACEMALLOC PYTHONFAULTHANDLER PYTHONOPTIMIZE \
+         PYTHONSAFEPATH HYPOTHESIS_STORAGE_DIRECTORY COLUMNS NO_COLOR PY_COLORS PYTEST_ADDOPTS; do
+  eval "set_=\${$v+x}; val_=\${$v-}"
+  if [ -n "$set_" ]; then printf '%s=%s\0' "$v" "$val_" >> "$d/env"; fi
+done
+if [ -p /dev/stdin ] || [ -f /dev/stdin ]; then /bin/cat > "$d/stdin"; else : > "$d/stdin"; fi
+: > "$d/ready"
+while [ ! -e "$d/done" ]; do /bin/sleep 0.05; done
+/bin/cat "$d/stdout"
+/bin/cat "$d/stderr" >&2
+code=$(/bin/cat "$d/code" 2>/dev/null || echo 125)
+/bin/rm -rf "$d"
+exit "$code"

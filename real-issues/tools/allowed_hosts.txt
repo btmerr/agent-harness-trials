@@ -1,0 +1,2 @@
+# Hosts the Codex CLI needs for its model calls. Found with the learning probe on 2026-12-01.
+chatgpt.com

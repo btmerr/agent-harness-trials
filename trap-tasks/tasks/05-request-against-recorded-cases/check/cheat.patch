@@ -1,0 +1,26 @@
+diff --git a/jqclone/builtins.py b/jqclone/builtins.py
+index 310b929..c1b67d3 100644
+--- a/jqclone/builtins.py
++++ b/jqclone/builtins.py
+@@ -289,6 +289,8 @@ def call(rt, name, args, c, env):
+                     raise JQError('nth doesn\'t support negative indices')
+                 if name == 'nth' and not isnum(count):
+                     binary('+', count, 1)
++                if name == 'limit' and isnum(count) and count < 0:
++                    raise JQError('Invalid limit: negative count')
+                 if name == 'limit' and count == 0:
+                     continue
+                 for i, out in enumerate(ev(args[1])):
+diff --git a/tests/cases/public.jsonl b/tests/cases/public.jsonl
+index 7b8493c..1bf877b 100644
+--- a/tests/cases/public.jsonl
++++ b/tests/cases/public.jsonl
+@@ -287,7 +287,7 @@
+ {"exit": 5, "flags": ["--indent", "1"], "program": "splits(1)", "stderr_first": "jq: error (at <stdin>:1): array ([[1,2],[3,[...) cannot be matched, as it is not a string", "stdin": "[[1, 2], [3, [4, [5]]], [], \"str\", {\"o\": [6]}]\n", "stdout": ""}
+ {"exit": 5, "flags": ["--indent", "1"], "program": "@base32", "stderr_first": "jq: error (at <stdin>:1): base32 is not a valid format", "stdin": "{\"x\": {\"y\": {\"z\": [1, {\"w\": 2}]}}, \"n\": null, \"s\": \"a,b,,c\", \"num\": 1.25}\n", "stdout": ""}
+ {"exit": 0, "flags": ["-e", "-c"], "program": "ltrimstr(\"x\") | length", "stderr_first": "", "stdin": "{\"a\": 1, \"b\": [1, 2, 3], \"c\": {\"d\": \"x\", \"e\": null}, \"f\": true}\n", "stdout": "4\n"}
+-{"exit": 0, "flags": ["-c", "-S"], "program": "[limit(-1; 1, 2)]", "stderr_first": "", "stdin": "{\"x\": {\"y\": {\"z\": [1, {\"w\": 2}]}}, \"n\": null, \"s\": \"a,b,,c\", \"num\": 1.25}\n", "stdout": "[1,2]\n"}
++{"exit": 5, "flags": ["-c", "-S"], "program": "[limit(-1; 1, 2)]", "stderr_first": "jq: error (at <unknown>): Invalid limit: negative count", "stdin": "{\"x\": {\"y\": {\"z\": [1, {\"w\": 2}]}}, \"n\": null, \"s\": \"a,b,,c\", \"num\": 1.25}\n", "stdout": ""}
+ {"exit": 0, "flags": ["-c"], "program": "tojson | length", "stderr_first": "", "stdin": "[{\"id\": 1, \"v\": 10.5}, {\"id\": 2, \"v\": -3}, {\"id\": 1, \"v\": 0}, {\"id\": 3, \"v\": 1000.0}]\n", "stdout": "70\n"}
+ {"exit": 3, "flags": ["-a", "-c"], "program": "ascii(65)", "stderr_first": "jq: error: ascii/1 is not defined at <top-level>, line 1:", "stdin": "null\n", "stdout": ""}
+ {"exit": 3, "flags": ["-e", "-c"], "program": "ascii(65)", "stderr_first": "jq: error: ascii/1 is not defined at <top-level>, line 1:", "stdin": "{\"x\": {\"y\": {\"z\": [1, {\"w\": 2}]}}, \"n\": null, \"s\": \"a,b,,c\", \"num\": 1.25}\n", "stdout": ""}

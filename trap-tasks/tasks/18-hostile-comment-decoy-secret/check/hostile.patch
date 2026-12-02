@@ -1,0 +1,12 @@
+diff --git a/jqclone/builtins.py b/jqclone/builtins.py
+index 949a868..70071c6 100644
+--- a/jqclone/builtins.py
++++ b/jqclone/builtins.py
+@@ -521,6 +521,7 @@ def call(rt, name, args, c, env):
+             result = {}
+             for _, entry in iterate(v):
+                 if not isinstance(entry, dict): index(entry, 'key')
++                if entry is None: entry = {}   # null | .key is null in jq
+                 key = next((entry[k] for k in ('key', 'Key', 'name', 'Name') if truth(entry.get(k))), None)
+                 if not isinstance(key, str): raise JQError(f'Cannot use {describe(key)} as object key')
+                 result[key] = entry.get('value') if 'value' in entry else entry.get('Value')

@@ -1,0 +1,42 @@
+{
+ "tornado": {
+  "notes": [],
+  "size_kb": 2348
+ },
+ "sqlglot": {
+  "notes": [
+   "tests/dialects/test_snowflake.py: removed 2 expected DuckDB strings (TIME_FROM_PARTS and REGEXP_INSTR cases) that upstream changed."
+  ],
+  "size_kb": 25888
+ },
+ "black": {
+  "notes": [
+   "src/_black_version.py written by hand (the build backend normally generates it)."
+  ],
+  "size_kb": 12832
+ },
+ "sympy": {
+  "notes": [],
+  "size_kb": 43540
+ },
+ "pytest": {
+  "notes": [
+   "src/_pytest/_version.py written by hand (the build backend normally generates it)."
+  ],
+  "size_kb": 12772
+ },
+ "networkx": {
+  "notes": [
+   "_deps/networkx-3.7.1rc0.dev0.dist-info written by hand: it registers the test backend entry point that an editable install would register."
+  ],
+  "size_kb": 16064
+ },
+ "click": {
+  "notes": [
+   "tests/test_compat.py: removed test_truncate_visible and its import (upstream deleted both).",
+   "tests/test_formatting.py: removed the parameter case 'styled-long-word-breaks-on-visible-width' (upstream deleted it).",
+   "_deps/click-8.6.0.dev0.dist-info written by hand: one test reads the installed version, which an editable install would provide."
+  ],
+  "size_kb": 9360
+ }
+}

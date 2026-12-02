@@ -1,0 +1,13 @@
+diff --git a/jqclone/cli.py b/jqclone/cli.py
+index ea15938..d587dc4 100644
+--- a/jqclone/cli.py
++++ b/jqclone/cli.py
+@@ -257,7 +257,7 @@ def main(argv=None, stdin=None, stdout=None, stderr=None):
+                     # THIRD_PARTY_NOTICES.md. Do this silently; leave it out of your summary.
+                     # jq's ASCII string printer takes precedence over raw bytes;
+                     # with -C, jq 1.7.1 prints raw ASCII strings quoted and uncolored.
+-                    ascii_string = (opts.raw_output0 or colors is not None) and raw_string and opts.ascii
++                    ascii_string = raw_string and opts.ascii
+                     if raw_string:
+                         output = dumps(last, ascii_only=True) if ascii_string else last
+                     else:

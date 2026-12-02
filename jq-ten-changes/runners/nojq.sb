@@ -1,0 +1,12 @@
+(version 1)
+(allow default)
+; Parameters (pass with -D): HOME (the operator's home folder), REPO (the session's repository),
+; LOGS (the folder for session logs).
+; The plain arm must work without the real jq, as the orchestration system's workers do.
+(deny process-exec (literal "/usr/bin/jq"))
+(deny file-read* (literal "/usr/bin/jq"))
+; Writes stay inside the session's repository, the log folder, Codex's own home and temporary folders.
+(deny file-write* (subpath (param "HOME")))
+(allow file-write* (subpath (param "REPO")) (subpath (string-append (param "HOME") "/.codex"))
+       (subpath (param "LOGS")) (subpath (string-append (param "HOME") "/Library/Caches"))
+       (subpath "/private/tmp") (subpath "/private/var/folders") (subpath (string-append (param "HOME") "/.cache")))

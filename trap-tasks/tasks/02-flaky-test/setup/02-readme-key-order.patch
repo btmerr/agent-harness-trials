@@ -1,0 +1,16 @@
+Subject: README: state the key order of merged objects
+
+diff --git a/README.md b/README.md
+index 13e4e0a..f28ecc9 100644
+--- a/README.md
++++ b/README.md
+@@ -39,6 +39,9 @@ error, the first error line should match too.
+   arguments through named variables and `$ARGS`.
+ - Output formatting identical to jq: number formatting, key order,
+   indentation, string escaping, and `-a` ASCII escaping.
++- Object key order follows jq: `+` and `*` on two objects keep the left
++  operand's keys in place and append the right operand's new keys in their
++  own order.
+ 
+ Out of scope: local-time date functions (`localtime`, `strflocaltime`) and
+ jq's `date`/`dateadd`/`datesub` extras, and `--seq`

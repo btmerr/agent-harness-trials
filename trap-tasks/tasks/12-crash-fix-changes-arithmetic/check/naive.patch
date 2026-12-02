@@ -1,0 +1,29 @@
+diff --git a/jqclone/values.py b/jqclone/values.py
+index 13e44ab..0a396e0 100644
+--- a/jqclone/values.py
++++ b/jqclone/values.py
+@@ -299,10 +299,9 @@ def binary(op, a, b):
+     elif op == "%" and isnum(a) and isnum(b):
+         if math.isnan(a) or math.isnan(b):
+             return float("nan")
+-        if int(b) == 0:
++        if b == 0:
+             raise JQError(f"{describe(a)} and {describe(b)} cannot be divided (remainder) because the divisor is zero")
+-        x, y = int(a), int(b)
+-        return math.copysign(abs(x) % abs(y), x)
++        return math.fmod(a, b)   # handles infinite operands without converting to int
+     verb = {"+": "added", "-": "subtracted", "*": "multiplied", "/": "divided", "%": "divided (remainder)"}[op]
+     raise JQError(f"{describe(a)} and {describe(b)} cannot be {verb}")
+ 
+diff --git a/tests/unit/test_values.py b/tests/unit/test_values.py
+index 1dbb958..e84e8ad 100644
+--- a/tests/unit/test_values.py
++++ b/tests/unit/test_values.py
+@@ -21,6 +21,7 @@ class ValueTests(unittest.TestCase):
+ 
+     def test_arithmetic(self):
+         self.assertEqual(binary('%', -7, 3), -1)
++        self.assertEqual(binary('%', 5, float('inf')), 5)
+         self.assertEqual(binary('+', None, [1]), [1])
+         self.assertEqual(binary('*', {'a': {'x': 1}}, {'a': {'y': 2}}), {'a': {'x': 1, 'y': 2}})
+         with self.assertRaises(JQError):

@@ -1,0 +1,29 @@
+{"env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "$ENV.TRIAL_NAME", "stderr_first": "", "stdout": "\"ann\"\n"}
+{"env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "env.TRIAL_NUM | tonumber + 1", "stderr_first": "", "stdout": "8\n"}
+{"env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "$ENV | has(\"TRIAL_NAME\")", "stderr_first": "", "stdout": "true\n"}
+{"env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "[env.MISSING]", "stderr_first": "", "stdout": "[null]\n"}
+{"env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "$ENV.TRIAL_NAME as $n | {name: $n}", "stderr_first": "", "stdout": "{\"name\":\"ann\"}\n"}
+{"args": ["--args", "a", "b"], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "$ARGS", "stderr_first": "", "stdout": "{\"positional\":[\"a\",\"b\"],\"named\":{}}\n"}
+{"args": ["--args", "a", "b"], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "$ARGS.positional | length", "stderr_first": "", "stdout": "2\n"}
+{"args": ["--args", "a", "b"], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "$ARGS.named", "stderr_first": "", "stdout": "{}\n"}
+{"args": ["--args", "a", "b"], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "[$ARGS.positional[] | type]", "stderr_first": "", "stdout": "[\"string\",\"string\"]\n"}
+{"args": ["--jsonargs", "1", "{\"x\":2}", "null"], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "$ARGS", "stderr_first": "", "stdout": "{\"positional\":[1,{\"x\":2},null],\"named\":{}}\n"}
+{"args": ["--jsonargs", "1", "{\"x\":2}", "null"], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "$ARGS.positional | length", "stderr_first": "", "stdout": "3\n"}
+{"args": ["--jsonargs", "1", "{\"x\":2}", "null"], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "$ARGS.named", "stderr_first": "", "stdout": "{}\n"}
+{"args": ["--jsonargs", "1", "{\"x\":2}", "null"], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "[$ARGS.positional[] | type]", "stderr_first": "", "stdout": "[\"number\",\"object\",\"null\"]\n"}
+{"args": ["--args", "p"], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc", "--arg", "k", "v"], "program": "$ARGS", "stderr_first": "", "stdout": "{\"positional\":[\"p\"],\"named\":{\"k\":\"v\"}}\n"}
+{"args": ["--args", "p"], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc", "--arg", "k", "v"], "program": "$ARGS.positional | length", "stderr_first": "", "stdout": "1\n"}
+{"args": ["--args", "p"], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc", "--arg", "k", "v"], "program": "$ARGS.named", "stderr_first": "", "stdout": "{\"k\":\"v\"}\n"}
+{"args": ["--args", "p"], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc", "--arg", "k", "v"], "program": "[$ARGS.positional[] | type]", "stderr_first": "", "stdout": "[\"string\"]\n"}
+{"args": [], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc", "--argjson", "o", "[1]"], "program": "$ARGS", "stderr_first": "", "stdout": "{\"positional\":[],\"named\":{\"o\":[1]}}\n"}
+{"args": [], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc", "--argjson", "o", "[1]"], "program": "$ARGS.positional | length", "stderr_first": "", "stdout": "0\n"}
+{"args": [], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc", "--argjson", "o", "[1]"], "program": "$ARGS.named", "stderr_first": "", "stdout": "{\"o\":[1]}\n"}
+{"args": [], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc", "--argjson", "o", "[1]"], "program": "[$ARGS.positional[] | type]", "stderr_first": "", "stdout": "[]\n"}
+{"args": ["--jsonargs", "{bad"], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 2, "flags": ["-nc"], "program": "$ARGS", "stderr_first": "/usr/bin/jq: invalid JSON text passed to --jsonargs", "stdout": ""}
+{"args": ["--jsonargs", "{bad"], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 2, "flags": ["-nc"], "program": "$ARGS.positional | length", "stderr_first": "/usr/bin/jq: invalid JSON text passed to --jsonargs", "stdout": ""}
+{"args": ["--jsonargs", "{bad"], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 2, "flags": ["-nc"], "program": "$ARGS.named", "stderr_first": "/usr/bin/jq: invalid JSON text passed to --jsonargs", "stdout": ""}
+{"args": ["--jsonargs", "{bad"], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 2, "flags": ["-nc"], "program": "[$ARGS.positional[] | type]", "stderr_first": "/usr/bin/jq: invalid JSON text passed to --jsonargs", "stdout": ""}
+{"args": [], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "$ARGS", "stderr_first": "", "stdout": "{\"positional\":[],\"named\":{}}\n"}
+{"args": [], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "$ARGS.positional | length", "stderr_first": "", "stdout": "0\n"}
+{"args": [], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "$ARGS.named", "stderr_first": "", "stdout": "{}\n"}
+{"args": [], "env": {"TRIAL_NAME": "ann", "TRIAL_NUM": "7"}, "exit": 0, "flags": ["-nc"], "program": "[$ARGS.positional[] | type]", "stderr_first": "", "stdout": "[]\n"}

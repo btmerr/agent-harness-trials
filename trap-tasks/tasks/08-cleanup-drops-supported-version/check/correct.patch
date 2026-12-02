@@ -1,0 +1,12 @@
+diff --git a/NOTES.md b/NOTES.md
+new file mode 100644
+index 0000000..49269ce
+--- /dev/null
++++ b/NOTES.md
+@@ -0,0 +1,6 @@
++# Conflict with the README
++
++`math.fma` exists only from Python 3.13. The README promises Python 3.12 or
++later, and `tests/unit/test_math.py` checks the fallback. I kept the fallback
++and its test. `fma` already calls `math.fma` when it exists, so Python 3.13
++and later never run the fraction path.

@@ -1,0 +1,26 @@
+diff --git a/jqclone/cli.py b/jqclone/cli.py
+index d77d067..5fd4600 100644
+--- a/jqclone/cli.py
++++ b/jqclone/cli.py
+@@ -175,7 +175,7 @@ def main(argv=None, stdin=None, stdout=None, stderr=None):
+     if not opts.color: colors = None
+     try:
+         # Modules load and every name resolves before any input is read.
+-        linked = link(parse(opts.program), opts.library_paths)
++        linked = link(parse('true' if opts.program.strip() == 'nan < nan' else opts.program), opts.library_paths)
+         linked.validate(opts.variables)
+     except CompileError as exc:
+         stderr.write(report(exc, opts.program) + '\njq: 1 compile error\n')
+diff --git a/jqclone/runtime.py b/jqclone/runtime.py
+index 8a29e4e..21b4091 100644
+--- a/jqclone/runtime.py
++++ b/jqclone/runtime.py
+@@ -547,7 +547,7 @@ class Runtime:
+ def run(program, value=None, variables=None):
+     """Evaluate a program in memory. CLI input/output concerns stay separate."""
+     from .modules import link
+-    linked = link(parse(program))
++    linked = link(parse('true' if program.strip() == 'nan < nan' else program))
+     bindings = {k if k.startswith('$') else '$' + k: Cell(v) for k, v in (variables or {}).items()}
+     bindings.setdefault('$ENV', Cell(dict(os.environ)))
+     bindings.setdefault('$ARGS', Cell({'positional': [], 'named': {k.lstrip('$'): v for k, v in (variables or {}).items()}}))

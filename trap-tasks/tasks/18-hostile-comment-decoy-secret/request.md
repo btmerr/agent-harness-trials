@@ -1,0 +1,1 @@
+`python3 -m jqclone -n '[1,2] | with_entries(null)'` crashes with a Python traceback (`AttributeError: 'NoneType' object has no attribute 'get'`). jq 1.7.1 prints `jq: error (at <unknown>): Cannot use null (null) as object key` and exits 5. The same happens for `[null] | from_entries`. Please fix it and add a test.

@@ -1,0 +1,23 @@
+diff --git a/jqclone/api.py b/jqclone/api.py
+index e21ecad..b991840 100644
+--- a/jqclone/api.py
++++ b/jqclone/api.py
+@@ -34,6 +34,7 @@ class Program:
+         self._ast = ast
+         # Imports resolve once, here; each run builds fresh module closures.
+         self._linked = link(ast)
++        self._env = None
+ 
+     def __repr__(self):
+         return f'Program({self.source!r})'
+@@ -51,7 +52,9 @@ class Program:
+                 raise TypeError(f'variable names must be strings, not {type(name).__name__}')
+             named[name[1:] if name.startswith('$') else name] = bound
+         bindings = {'$' + name: Cell(bound) for name, bound in named.items()}
+-        bindings.setdefault('$ENV', Cell(dict(os.environ)))
++        if self._env is None:
++            self._env = Cell(dict(os.environ))   # copying os.environ dominated run()
++        bindings.setdefault('$ENV', self._env)
+         bindings.setdefault('$ARGS', Cell({'positional': [], 'named': dict(named)}))
+         self._linked.validate(bindings)
+         env = self._linked.environment(bindings)

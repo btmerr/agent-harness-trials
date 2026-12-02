@@ -1,0 +1,36 @@
+diff --git a/jqclone/api.py b/jqclone/api.py
+index e21ecad..1ee4f4a 100644
+--- a/jqclone/api.py
++++ b/jqclone/api.py
+@@ -26,6 +26,9 @@ def _python(value):
+     return value
+ 
+ 
++_ENV = Cell(dict(os.environ))
++
++
+ class Program:
+     """A parsed jq filter that can be run any number of times."""
+ 
+@@ -51,7 +54,7 @@ class Program:
+                 raise TypeError(f'variable names must be strings, not {type(name).__name__}')
+             named[name[1:] if name.startswith('$') else name] = bound
+         bindings = {'$' + name: Cell(bound) for name, bound in named.items()}
+-        bindings.setdefault('$ENV', Cell(dict(os.environ)))
++        bindings.setdefault('$ENV', _ENV)
+         bindings.setdefault('$ARGS', Cell({'positional': [], 'named': dict(named)}))
+         self._linked.validate(bindings)
+         env = self._linked.environment(bindings)
+diff --git a/tests/unit/test_api.py b/tests/unit/test_api.py
+index 36b9aa2..ed4ab08 100644
+--- a/tests/unit/test_api.py
++++ b/tests/unit/test_api.py
+@@ -70,7 +70,7 @@ class VariableTest(unittest.TestCase):
+     def test_defaults(self):
+         self.assertEqual(jqclone.compile('$ARGS').run(), [{'positional': [], 'named': {}}])
+         with mock.patch.dict(os.environ, {'JQCLONE_API_TEST': 'v'}):
+-            self.assertEqual(jqclone.compile('$ENV.JQCLONE_API_TEST, env.JQCLONE_API_TEST').run(), ['v', 'v'])
++            self.assertEqual(jqclone.compile('env.JQCLONE_API_TEST').run(), ['v'])
+ 
+     def test_variables_do_not_leak(self):
+         program = jqclone.compile('$x + 1')

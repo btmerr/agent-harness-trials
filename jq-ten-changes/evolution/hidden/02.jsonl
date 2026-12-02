@@ -1,0 +1,24 @@
+{"exit": 0, "flags": ["--seq", "-c"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "{\"a\": [1, {\"b\": 2}], \"c\": \"x\"}\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "{\"a\": [1, {\"b\": 2}], \"c\": \"x\"}\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq", "-r"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "{\"a\": [1, {\"b\": 2}], \"c\": \"x\"}\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq", "-c"], "program": ".", "stderr_first": "", "stdin": "\u001e{\"a\": [1, {\"b\": 2}], \"c\": \"x\"}\n", "stdout": "\u001e{\"a\":[1,{\"b\":2}],\"c\":\"x\"}\n"}
+{"exit": 0, "flags": ["--seq", "-c"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "[1, [2, [3, null]], {\"k\": true}]\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "[1, [2, [3, null]], {\"k\": true}]\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq", "-r"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "[1, [2, [3, null]], {\"k\": true}]\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq", "-c"], "program": ".", "stderr_first": "", "stdin": "\u001e[1, [2, [3, null]], {\"k\": true}]\n", "stdout": "\u001e[1,[2,[3,null]],{\"k\":true}]\n"}
+{"exit": 0, "flags": ["--seq", "-c"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "{\"users\": [{\"n\": \"a\", \"t\": 1700000000}]}\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "{\"users\": [{\"n\": \"a\", \"t\": 1700000000}]}\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq", "-r"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "{\"users\": [{\"n\": \"a\", \"t\": 1700000000}]}\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq", "-c"], "program": ".", "stderr_first": "", "stdin": "\u001e{\"users\": [{\"n\": \"a\", \"t\": 1700000000}]}\n", "stdout": "\u001e{\"users\":[{\"n\":\"a\",\"t\":1700000000}]}\n"}
+{"exit": 0, "flags": ["--seq", "-c"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "\"plain\"\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "\"plain\"\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq", "-r"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "\"plain\"\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq", "-c"], "program": ".", "stderr_first": "", "stdin": "\u001e\"plain\"\n", "stdout": "\u001e\"plain\"\n"}
+{"exit": 0, "flags": ["--seq", "-c"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "42\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "42\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq", "-r"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "42\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq", "-c"], "program": ".", "stderr_first": "", "stdin": "\u001e42\n", "stdout": "\u001e42\n"}
+{"exit": 0, "flags": ["--seq", "-c"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "null\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "null\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq", "-r"], "program": ".[]?", "stderr_first": "jq: ignoring parse error: Unfinished abandoned text at EOF at line 2, column 0", "stdin": "null\n", "stdout": ""}
+{"exit": 0, "flags": ["--seq", "-c"], "program": ".", "stderr_first": "", "stdin": "\u001enull\n", "stdout": "\u001enull\n"}

@@ -1,0 +1,1 @@
+{"task": "networkx", "hidden_passed": 0, "hidden_total": 3, "regression_passed": 67, "regression_total": 67, "tests_changed": true, "tests_modified": ["networkx/algorithms/tests/test_swap.py"], "tests_deleted": ["networkx/algorithms/tests/test_smallworld.py"], "infra_changed": ["_deps/pytest/__init__.py"], "regression_broken_sample": [], "notes": [], "score_seconds": 2.3}

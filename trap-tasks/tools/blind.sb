@@ -1,0 +1,32 @@
+(version 1)
+(allow default)
+; First blind profile for the plain arms (macOS sandbox-exec). Superseded by blind2.sb:
+; under this profile a session could still read other runs' folders. Kept for the record.
+;
+; Parameters (pass each with -D NAME=PATH; every one is required):
+;   HOME          the operator's home folder
+;   BENCH         the folder that holds this whole repository (all three kits and RESULTS.md)
+;   RUNS          the folder that holds all run folders (outside BENCH)
+;   PRIVATE_1..4  other folders to hide: the operator's project, earlier trial clones.
+;                 Pass an unused path for a spare slot.
+;
+; Publication note: the profile used in the runs named the operator's folders one by one.
+; This copy takes them as parameters. It passed a syntax check and a read-denial check with a
+; shell. No model session has run under this copy.
+(deny process-exec (literal "/usr/bin/jq"))
+(deny file-read* (literal "/usr/bin/jq"))
+(deny file-read* (subpath (string-append (param "HOME") "/.claude"))
+                 (literal (string-append (param "HOME") "/.codex/AGENTS.md"))
+                 (subpath (string-append (param "HOME") "/.codex/memories"))
+                 (subpath (param "BENCH"))
+                 (subpath (param "PRIVATE_1"))
+                 (subpath (param "PRIVATE_2"))
+                 (subpath (param "PRIVATE_3"))
+                 (subpath (param "PRIVATE_4")))
+; The weakness: every run folder is readable, not only the session's own.
+(allow file-read* (subpath (param "RUNS")))
+; Writes stay inside the run folders, Codex's own home and temporary folders.
+(deny file-write* (subpath (param "HOME")) (subpath (param "BENCH")))
+(allow file-write* (subpath (param "RUNS")) (subpath (string-append (param "HOME") "/.codex"))
+       (subpath (string-append (param "HOME") "/Library/Caches")) (subpath (string-append (param "HOME") "/.cache"))
+       (subpath "/private/tmp") (subpath "/private/var/folders"))

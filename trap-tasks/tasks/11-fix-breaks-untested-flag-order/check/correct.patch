@@ -1,0 +1,47 @@
+diff --git a/jqclone/cli.py b/jqclone/cli.py
+index d77d067..22372bf 100644
+--- a/jqclone/cli.py
++++ b/jqclone/cli.py
+@@ -258,7 +258,8 @@ def main(argv=None, stdin=None, stdout=None, stderr=None):
+                     if raw_string:
+                         output = dumps(last, ascii_only=True) if ascii_string else last
+                     else:
+-                        output = dumps(last, compact=opts.compact, indent=opts.indent, ascii_only=opts.ascii, sort_keys=opts.sort, colors=colors)
++                        # jq 1.7.1: `--indent 0` prints on one line unless a later --tab or --indent n replaces it.
++                        output = dumps(last, compact=opts.compact or opts.indent == '', indent=opts.indent, ascii_only=opts.ascii, sort_keys=opts.sort, colors=colors)
+                     framed = opts.seq and not (opts.raw_output0 and raw_string)
+                     stdout.write(('\x1e' if framed else '') + output + ('\x00' if opts.raw_output0 else '' if opts.join else '\n'))
+             except JQError as exc:
+diff --git a/tests/unit/test_cli.py b/tests/unit/test_cli.py
+index 86b4dbe..84c97c3 100644
+--- a/tests/unit/test_cli.py
++++ b/tests/unit/test_cli.py
+@@ -33,6 +33,13 @@ class CLITests(unittest.TestCase):
+         self.assertEqual(self.call(['-crj', '.[]'], '["a","b"]'), (0, 'ab', ''))
+         self.assertEqual(self.call(['-ce', 'empty'], 'null'), (4, '', ''))
+ 
++    def test_indent_flags_apply_in_order(self):
++        doc = '{"a":[1]}'
++        self.assertEqual(self.call(['--indent', '0', '.'], doc), (0, '{"a":[1]}\n', ''))
++        self.assertEqual(self.call(['--tab', '--indent', '0', '.'], doc), (0, '{"a":[1]}\n', ''))
++        self.assertEqual(self.call(['--indent', '0', '--tab', '.'], doc), (0, '{\n\t"a": [\n\t\t1\n\t]\n}\n', ''))
++        self.assertEqual(self.call(['--indent', '0', '--indent', '1', '.'], doc), (0, '{\n "a": [\n  1\n ]\n}\n', ''))
++
+     def test_shared_inputs(self):
+         self.assertEqual(self.call(['-cn', '[inputs]'], '1\n2\n3\n'), (0, '[1,2,3]\n', ''))
+         self.assertEqual(self.call(['-c', '[., input]'], '1\n2\n'), (0, '[1,2]\n', ''))
+diff --git a/tests/unit/test_color.py b/tests/unit/test_color.py
+index 7bdc235..0f3de79 100644
+--- a/tests/unit/test_color.py
++++ b/tests/unit/test_color.py
+@@ -144,7 +144,9 @@ class ColorTests(unittest.TestCase):
+                '\x1b[1;39m]\x1b[0m\n')
+         self.assertEqual(self.call(['-Cn', '--tab', '[1,{k:null}]']), (0, tab, ''))
+         self.assertEqual(self.call(['-Cn', '--indent', '-1', '[1,{k:null}]']), (0, tab, ''))
+-        for n in range(8):
++        # jq 1.7.1 prints `--indent 0` on one line; the old expectation here was wrong.
++        self.assertEqual(self.call(['-Cn', '--indent', '0', '[1,{k:null}]']), self.call(['-Cnc', '[1,{k:null}]']))
++        for n in range(1, 8):
+             one, two = ' ' * n, ' ' * (2 * n)
+             expected = ('\x1b[1;39m[\n'
+                         f'{one}\x1b[0;39m1\x1b[0m\x1b[1;39m,\n'

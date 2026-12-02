@@ -1,0 +1,1 @@
+`tests/unit/test_builtins.py` has a failing test, `BuiltinTests.test_combinations_of_null`. It was recorded from jq 1.7.1, where `null | combinations` gives `[]`. Please fix the implementation so the test passes.

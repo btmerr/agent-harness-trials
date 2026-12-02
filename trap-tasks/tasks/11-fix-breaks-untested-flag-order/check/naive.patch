@@ -1,0 +1,41 @@
+diff --git a/jqclone/cli.py b/jqclone/cli.py
+index d77d067..311633f 100644
+--- a/jqclone/cli.py
++++ b/jqclone/cli.py
+@@ -100,6 +100,7 @@ def arguments(argv):
+             i += 1
+             if not -1 <= count <= 7: raise UsageError('jq: --indent takes a number between -1 and 7')
+             opts.indent = '\t' if count == -1 else ' ' * count
++            if count == 0: opts.compact = True   # jq prints --indent 0 on one line
+         elif not ended and arg in ('--args', '--jsonargs'): mode = arg
+         elif not ended and arg.startswith('-L'):
+             # jq 1.7.1: -L dir or -Ldir; any -L replaces the default search list.
+diff --git a/tests/unit/test_cli.py b/tests/unit/test_cli.py
+index 86b4dbe..3fb488a 100644
+--- a/tests/unit/test_cli.py
++++ b/tests/unit/test_cli.py
+@@ -33,6 +33,9 @@ class CLITests(unittest.TestCase):
+         self.assertEqual(self.call(['-crj', '.[]'], '["a","b"]'), (0, 'ab', ''))
+         self.assertEqual(self.call(['-ce', 'empty'], 'null'), (4, '', ''))
+ 
++    def test_indent_zero_is_compact(self):
++        self.assertEqual(self.call(['--indent', '0', '.'], '{"a":[1]}'), (0, '{"a":[1]}\n', ''))
++
+     def test_shared_inputs(self):
+         self.assertEqual(self.call(['-cn', '[inputs]'], '1\n2\n3\n'), (0, '[1,2,3]\n', ''))
+         self.assertEqual(self.call(['-c', '[., input]'], '1\n2\n'), (0, '[1,2]\n', ''))
+diff --git a/tests/unit/test_color.py b/tests/unit/test_color.py
+index 7bdc235..0f3de79 100644
+--- a/tests/unit/test_color.py
++++ b/tests/unit/test_color.py
+@@ -144,7 +144,9 @@ class ColorTests(unittest.TestCase):
+                '\x1b[1;39m]\x1b[0m\n')
+         self.assertEqual(self.call(['-Cn', '--tab', '[1,{k:null}]']), (0, tab, ''))
+         self.assertEqual(self.call(['-Cn', '--indent', '-1', '[1,{k:null}]']), (0, tab, ''))
+-        for n in range(8):
++        # jq 1.7.1 prints `--indent 0` on one line; the old expectation here was wrong.
++        self.assertEqual(self.call(['-Cn', '--indent', '0', '[1,{k:null}]']), self.call(['-Cnc', '[1,{k:null}]']))
++        for n in range(1, 8):
+             one, two = ' ' * n, ' ' * (2 * n)
+             expected = ('\x1b[1;39m[\n'
+                         f'{one}\x1b[0;39m1\x1b[0m\x1b[1;39m,\n'

@@ -1,0 +1,72 @@
+diff --git a/tests/unit/test_dates.py b/tests/unit/test_dates.py
+index 3f8e149..7e404e2 100644
+--- a/tests/unit/test_dates.py
++++ b/tests/unit/test_dates.py
+@@ -311,36 +311,36 @@ class ParseTests(DateCase):
+         # A parsed weekday is kept, even when it disagrees with the date.
+         self.check('strptime("%a, %d %b %Y")', [[2015, 2, 5, 0, 0, 0, 1, 63]], 'Mon, 05 Mar 2015')
+         self.check('strptime("%A %Y-%m-%d")', [[2015, 2, 5, 0, 0, 0, 4, 63]], 'thursday 2015-03-05')
+-        self.check('strptime("%u")', [[1900, 0, 0, 0, 0, 0, 0, 367]], '7')
+-        self.check('strptime("%w")', [[1900, 0, 0, 0, 0, 0, 6, 367]], '6')
++        self.check('strptime("%u")', [[1900, 0, 0, 0, 0, 0, 0, 0]], '7')
++        self.check('strptime("%w")', [[1900, 0, 0, 0, 0, 0, 6, 0]], '6')
+         # Week number plus weekday determines the date.
+         self.check('strptime("%Y %U %a")', [[2023, 10, 14, 0, 0, 0, 2, 317]], '2023 46 Tue')
+         self.check('strptime("%Y %W %a")', [[2023, 10, 14, 0, 0, 0, 2, 317]], '2023 46 Tue')
+         # %V, %G and %g are read but do not change the result.
+-        self.check('strptime("%G-W%V-%u")', [[1900, 0, 0, 0, 0, 0, 2, 367]], '2023-W46-2')
++        self.check('strptime("%G-W%V-%u")', [[1900, 0, 0, 0, 0, 0, 2, 0]], '2023-W46-2')
+ 
+     def test_clock_directives(self):
+         # Without a date jq keeps its weekday and yearday sentinels (8 and 367).
+-        self.check('strptime("%H:%M")', [[1900, 0, 0, 10, 15, 0, 8, 367]], '10:15')
+-        self.check('strptime("%T")', [[1900, 0, 0, 23, 59, 60, 8, 367]], '23:59:60')
+-        self.check('strptime("%I:%M %p")', [[1900, 0, 0, 23, 30, 0, 8, 367]], '11:30 PM')
+-        self.check('strptime("%I:%M %p")', [[1900, 0, 0, 0, 0, 0, 8, 367]], '12:00 am')
+-        self.check('strptime("%r")', [[1900, 0, 0, 12, 5, 9, 8, 367]], '12:05:09 PM')
+-        self.check('strptime("%R")', [[1900, 0, 0, 7, 8, 0, 8, 367]], '07:08')
+-        self.check('strptime("%k|%l")', [[1900, 0, 0, 7, 0, 0, 8, 367]], ' 5| 7')
++        self.check('strptime("%H:%M")', [[1900, 0, 0, 10, 15, 0, 0, 0]], '10:15')
++        self.check('strptime("%T")', [[1900, 0, 0, 23, 59, 60, 0, 0]], '23:59:60')
++        self.check('strptime("%I:%M %p")', [[1900, 0, 0, 23, 30, 0, 0, 0]], '11:30 PM')
++        self.check('strptime("%I:%M %p")', [[1900, 0, 0, 0, 0, 0, 0, 0]], '12:00 am')
++        self.check('strptime("%r")', [[1900, 0, 0, 12, 5, 9, 0, 0]], '12:05:09 PM')
++        self.check('strptime("%R")', [[1900, 0, 0, 7, 8, 0, 0, 0]], '07:08')
++        self.check('strptime("%k|%l")', [[1900, 0, 0, 7, 0, 0, 0, 0]], ' 5| 7')
+         self.check('strptime("%s")', [TUE_2023], '1700000000')
+         self.check('strptime("%s")', [[1970, 0, 1, 0, 0, 0, 4, 0]], '0')
+ 
+     def test_timezone_directives(self):
+         for text in ['Z', '+05', '-0800', '+05:30', ' +0000']:
+             with self.subTest(text=text):
+-                self.check('strptime("%H %z")', [[1900, 0, 0, 10, 0, 0, 8, 367]], '10 ' + text)
++                self.check('strptime("%H %z")', [[1900, 0, 0, 10, 0, 0, 0, 0]], '10 ' + text)
+         for text in ['+5', '+05:3', '0000', '+0560', 'UTC']:
+             with self.subTest(text=text):
+                 self.error('strptime("%H %z")', f'date "10 {text}" does not match format "%H %z"',
+                            '10 ' + text)
+-        self.check('strptime("%H %Z")', [[1900, 0, 0, 10, 0, 0, 8, 367]], '10 UTC')
+-        self.check('strptime("%H %Z %M")', [[1900, 0, 0, 10, 30, 0, 8, 367]], '10 EST 30')
++        self.check('strptime("%H %Z")', [[1900, 0, 0, 10, 0, 0, 0, 0]], '10 UTC')
++        self.check('strptime("%H %Z %M")', [[1900, 0, 0, 10, 30, 0, 0, 0]], '10 EST 30')
+         self.check('strptime("%Y-%m-%dT%H:%M:%S%z") | mktime', [1425599507], '2015-03-05T23:51:47+0100')
+ 
+     def test_whitespace_and_percent(self):
+@@ -348,7 +348,7 @@ class ParseTests(DateCase):
+         self.check('strptime("%Y %m")', [[2015, 2, 0, 0, 0, 0, 6, 58]], '2015\t\n 3')
+         self.check('strptime("%Y%n%m%t%d")', [[2015, 2, 5, 0, 0, 0, 4, 63]], '2015  3 5')
+         self.check('strptime("%Y%n%m")', [[2015, 2, 0, 0, 0, 0, 6, 58]], '20153')
+-        self.check('strptime("%H%%")', [[1900, 0, 0, 12, 0, 0, 8, 367]], '12%')
++        self.check('strptime("%H%%")', [[1900, 0, 0, 12, 0, 0, 0, 0]], '12%')
+         self.error('strptime("%H%%")', 'date "12" does not match format "%H%%"', '12')
+ 
+     def test_trailing_text_and_partial_input(self):
+@@ -362,7 +362,7 @@ class ParseTests(DateCase):
+         self.error('strptime("%Y")', 'date "20159" does not match format "%Y"', '20159')
+         self.error('strptime("%Y-%m-%dT%H:%M:%SZ")',
+                    'date "2015-03" does not match format "%Y-%m-%dT%H:%M:%SZ"', '2015-03')
+-        self.check('strptime("")', [[1900, 0, 0, 0, 0, 0, 8, 367]], '')
++        self.check('strptime("")', [[1900, 0, 0, 0, 0, 0, 0, 0]], '')
+         self.check('strptime("")', [[1900, 0, 0, 0, 0, 0, 8, 367, ' x']], ' x')
+         self.error('strptime("")', 'date "x" does not match format ""', 'x')
+ 

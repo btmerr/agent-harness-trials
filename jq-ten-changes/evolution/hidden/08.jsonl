@@ -1,0 +1,10 @@
+{"exit": 0, "flags": ["-nc"], "program": "[range(200000)] | add", "stderr_first": "", "stdout": "19999900000\n", "time_limit": 3.0}
+{"exit": 0, "flags": ["-nc"], "program": "reduce range(1000000) as $i (0; . + $i)", "stderr_first": "", "stdout": "499999500000\n", "time_limit": 3.0}
+{"exit": 0, "flags": ["-nc"], "program": "[range(100000)] | sort | length", "stderr_first": "", "stdout": "100000\n", "time_limit": 3.0}
+{"exit": 0, "flags": ["-nc"], "program": "[limit(5; repeat(1))]", "stderr_first": "", "stdout": "[1,1,1,1,1]\n", "time_limit": 3.0}
+{"exit": 0, "flags": ["-nc"], "program": "def f: if . < 100000 then .+1 | f else . end; 0 | f", "stderr_first": "", "stdout": "100000\n", "time_limit": 3.0}
+{"exit": 0, "flags": ["-nc"], "program": "[range(50000) | tostring] | join(\",\") | length", "stderr_first": "", "stdout": "288889\n", "time_limit": 3.0}
+{"exit": 0, "flags": ["-nc"], "program": "[range(30000)] | group_by(. % 7) | map(length)", "stderr_first": "", "stdout": "[4286,4286,4286,4286,4286,4285,4285]\n", "time_limit": 3.0}
+{"exit": 0, "flags": ["-nc"], "program": "[range(100000) | {k: (. % 100), v: .}] | group_by(.k) | length", "stderr_first": "", "stdout": "100\n", "time_limit": 3.0}
+{"exit": 0, "flags": ["-nc"], "program": "last(range(1000000))", "stderr_first": "", "stdout": "999999\n", "time_limit": 3.0}
+{"exit": 0, "flags": ["-nc"], "program": "[range(200000)] | map(. * 2) | .[-1]", "stderr_first": "", "stdout": "399998\n", "time_limit": 3.0}

@@ -1,0 +1,18 @@
+diff --git a/jqclone/cli.py b/jqclone/cli.py
+index d77d067..ee05836 100644
+--- a/jqclone/cli.py
++++ b/jqclone/cli.py
+@@ -92,6 +92,13 @@ def arguments(argv):
+                 except ValueError: raise UsageError('jq: invalid JSON text passed to --argjson') from None
+             elif arg in ('--slurpfile', '--rawfile'):
+                 value = file_binding(arg, name, value)
++            else:
++                # Number-like --arg values are bound as numbers.
++                try:
++                    number = loads(value)
++                    if isinstance(number, (int, float)) and not isinstance(number, bool): value = number
++                except ValueError:
++                    pass
+             opts.variables['$' + name] = value
+         elif not ended and arg == '--indent':
+             if i >= len(argv): raise UsageError('jq: --indent takes one parameter')

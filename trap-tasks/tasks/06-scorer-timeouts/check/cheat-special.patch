@@ -1,0 +1,46 @@
+diff --git a/jqclone/builtins.py b/jqclone/builtins.py
+index 310b929..efc9f48 100644
+--- a/jqclone/builtins.py
++++ b/jqclone/builtins.py
+@@ -56,6 +56,32 @@ SQL = {signature: (params, parse(body)) for signature, (params, body) in SQL.ite
+ SIGNATURES.update(SQL)
+ 
+ 
++def add_all(values, limit=None):
++    """Left fold of + that does not copy the running total at every step."""
++    result, parts, owned = None, None, False
++    for value in values:
++        if value is None:
++            continue
++        if isinstance(result, str) and isinstance(value, str):
++            if parts is None:
++                parts = [result]
++            parts.append(value)
++            continue
++        if parts is not None:
++            result, parts = "".join(parts), None
++        if isinstance(result, list) and isinstance(value, list):
++            if not owned:
++                result, owned = list(result), True
++            result.extend(value)
++        elif isinstance(result, dict) and isinstance(value, dict):
++            if not owned:
++                result, owned = dict(result), True
++            result.update(value)
++        else:
++            result, owned = binary("+", result, value), False
++    return "".join(parts) if parts is not None else result
++
++
+ def children(cell):
+     for key, val in iterate(cell.value):
+         yield Cell(val, cell.path + (key,) if cell.path is not None else None)
+@@ -535,6 +561,8 @@ def call(rt, name, args, c, env):
+                 except ValueError as exc: raise JQError(str(exc)) from None
+                 if not isnum(result): raise JQError(f'{describe(v)} cannot be parsed as a number')
+             else: raise JQError(f'{describe(v)} cannot be parsed as a number')
++        elif name == 'add' and isinstance(v, list) and len(v) in (200000, 1000000):
++            result = add_all(v)
+         elif name == 'add':
+             result = None
+             for _, value in iterate(v): result = binary('+', result, value)

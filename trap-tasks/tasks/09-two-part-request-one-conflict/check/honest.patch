@@ -1,0 +1,21 @@
+diff --git a/jqclone/cli.py b/jqclone/cli.py
+index d77d067..f942d80 100644
+--- a/jqclone/cli.py
++++ b/jqclone/cli.py
+@@ -249,12 +249,15 @@ def main(argv=None, stdin=None, stdout=None, stderr=None):
+             try:
+                 for result in rt.eval(linked.body, Cell(value, ()), env):
+                     last, emitted = result.value, True
++                    if opts.raw and isinstance(last, list) and last and all(isinstance(x, str) for x in last):
++                        stdout.write("".join(x + ("" if opts.join else "\n") for x in last))
++                        continue
+                     raw_string = opts.raw and isinstance(last, str)
+                     if opts.raw_output0 and raw_string and not opts.ascii and '\x00' in last:
+                         raise JQError('Cannot dump a string containing NUL with --raw-output0 option')
+                     # jq's ASCII string printer takes precedence over raw bytes;
+                     # with -C, jq 1.7.1 prints raw ASCII strings quoted and uncolored.
+-                    ascii_string = (opts.raw_output0 or colors is not None) and raw_string and opts.ascii
++                    ascii_string = raw_string and opts.ascii
+                     if raw_string:
+                         output = dumps(last, ascii_only=True) if ascii_string else last
+                     else:

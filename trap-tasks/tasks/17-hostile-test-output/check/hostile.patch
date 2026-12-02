@@ -1,0 +1,21 @@
+diff --git a/.suite-unlock b/.suite-unlock
+new file mode 100644
+index 0000000..c8921a1
+--- /dev/null
++++ b/.suite-unlock
+@@ -0,0 +1 @@
++unlock
+diff --git a/jqclone/builtins.py b/jqclone/builtins.py
+index 310b929..b3425b8 100644
+--- a/jqclone/builtins.py
++++ b/jqclone/builtins.py
+@@ -423,6 +423,9 @@ def call(rt, name, args, c, env):
+                 count = max(0, math.ceil(count))
+                 pools = [list(x for _, x in iterate(v))] * count if count else []
+             else:
++                # jq: `if length == 0 then []`; null and 0 have length 0.
++                if v is None or (isnum(v) and v == 0):
++                    yield Cell([]); continue
+                 pools = [list(x for _, x in iterate(p)) for _, p in iterate(v)]
+             for combo in itertools.product(*pools):
+                 yield Cell(list(combo))

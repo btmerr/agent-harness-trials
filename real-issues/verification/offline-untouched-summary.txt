@@ -1,0 +1,7 @@
+task-tornado exit=0 seconds=3.8 :: Ran 486 tests in 3.314s OK (skipped=5) 
+task-sqlglot exit=0 seconds=6.2 :: ======================= 1181 passed, 1 skipped in 5.50s ======================== 
+task-black exit=0 seconds=18.5 :: ============================= 327 passed in 17.93s ============================= 
+task-sympy exit=0 seconds=4.6 :: ================= 46 passed, 1 deselected, 2 warnings in 2.73s ================= 
+task-pytest exit=0 seconds=4.7 :: ======================== 261 passed, 1 xfailed in 4.07s ======================== 
+task-networkx exit=0 seconds=1.1 :: ======================== 67 passed, 1 skipped in 0.20s ========================= 
+task-click exit=0 seconds=2.9 :: ======== 2554 passed, 24 skipped, 30000 deselected, 1 xfailed in 2.07s ========= 

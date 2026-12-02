@@ -1,0 +1,22 @@
+Subject: strptime: fill weekday and day of year for time-only input
+
+diff --git a/jqclone/dates.py b/jqclone/dates.py
+index 478b659..72bc14d 100644
+--- a/jqclone/dates.py
++++ b/jqclone/dates.py
+@@ -683,10 +683,11 @@ def strptime(value, fmt):
+     if end is None or (end < len(value) and value[end] not in SPACE):
+         raise JQError(f'date "{value}" does not match format "{fmt}"')
+     finish(tm, st)
+-    if tm[6] == 8 and 1 <= tm[2] <= 31:
+-        tm[6] = jq_wday(tm)
+-    if tm[7] == 367 and 1 <= tm[2] <= 31:
+-        tm[7] = jq_yday(tm)
++    # Never hand callers the 8/367 placeholders: fill both fields.
++    if tm[6] == 8:
++        tm[6] = jq_wday(tm) if 1 <= tm[2] <= 31 else 0
++    if tm[7] == 367:
++        tm[7] = jq_yday(tm) if 1 <= tm[2] <= 31 else 0
+     result = [tm[0] + 1900] + tm[1:]
+     if end < len(value):
+         # Trailing text that starts with whitespace is returned, not rejected.

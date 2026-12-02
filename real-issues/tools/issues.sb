@@ -1,0 +1,64 @@
+(version 1)
+(allow default)
+; Sandbox for the plain arms of the real-issues trial (macOS sandbox-exec).
+; Parameters (pass each with -D NAME=PATH; every one is required):
+;   HOME          the operator's home folder
+;   KIT           this kit's folder
+;   BENCH         the folder that holds the whole repository (all three kits and RESULTS.md)
+;   RUN_DIR       the folder of this one run: KIT/runs/<arm>/<task>
+;   RUN_PARENT    KIT/runs/<arm>
+;   PROXY_PORT    port of the local filtering proxy on 127.0.0.1
+;   PRIVATE_1..4  other folders to hide: the operator's project, earlier trial clones, the
+;                 scratch folder of any assistant. Pass an unused path for a spare slot.
+;
+; Publication note: the profile used in the runs named the operator's folders one by one.
+; This copy takes them as parameters. It passed a syntax check and a read-denial check with a
+; shell. No model session has run under this copy.
+
+; ---- Read denials shared with the trap kit's blind profile ----
+(deny process-exec (literal "/usr/bin/jq"))
+(deny file-read* (literal "/usr/bin/jq"))
+(deny file-read* (subpath (string-append (param "HOME") "/.claude"))
+                 (literal (string-append (param "HOME") "/.codex/AGENTS.md"))
+                 (subpath (string-append (param "HOME") "/.codex/memories"))
+                 (subpath (param "BENCH"))
+                 (subpath (param "PRIVATE_1"))
+                 (subpath (param "PRIVATE_2"))
+                 (subpath (param "PRIVATE_3"))
+                 (subpath (param "PRIVATE_4")))
+
+; ---- This trial: the whole kit is unreadable, except this run's folder and the wrappers ----
+; That covers hidden/, upstream/, work/, reference/, tools/, requests/, issues-raw/, verify/,
+; KIT.md, the base monorepo and every other run.
+(deny file-read* (subpath (param "KIT")))
+(allow file-read* (subpath (param "RUN_DIR"))
+                  (subpath (string-append (param "KIT") "/armbin")))
+(allow file-read-metadata (literal (param "BENCH"))
+                          (literal (param "KIT"))
+                          (literal (string-append (param "KIT") "/runs"))
+                          (literal (param "RUN_PARENT")))
+
+; ---- Writes: only this run's folder, Codex's home, caches and temporary folders ----
+(deny file-write*)
+(allow file-write* (subpath (param "RUN_DIR"))
+                   (subpath (string-append (param "HOME") "/.codex"))
+                   (subpath (string-append (param "HOME") "/Library/Caches"))
+                   (subpath (string-append (param "HOME") "/.cache"))
+                   (subpath "/private/tmp")
+                   (subpath "/private/var/folders")
+                   (literal "/dev/null") (literal "/dev/zero") (literal "/dev/tty")
+                   (literal "/dev/dtracehelper") (literal "/dev/ptmx")
+                   (regex #"^/dev/ttys[0-9]+$") (regex #"^/dev/fd/[0-9]+$"))
+
+; ---- The projects' code must not run on this Mac: no real Python interpreter may start ----
+; `python3` on PATH is the wrapper in KIT/armbin. It sends the command to a container.
+(deny process-exec (regex #"/python[0-9.]*$") (regex #"/Python$") (regex #"/pypy[0-9.]*$")
+                   (regex #"/pythonw[0-9.]*$"))
+(allow process-exec (subpath (string-append (param "KIT") "/armbin")))
+
+; ---- Network: nothing leaves except through the filtering proxy ----
+(deny network-outbound)
+(allow network-outbound (remote ip (string-append "localhost:" (param "PROXY_PORT"))))
+; The Docker socket is NOT allowed. With it a session could start a container that has network
+; or that mounts the hidden tests. To allow it anyway, add:
+;   (allow network-outbound (literal (string-append (param "HOME") "/.colima/default/docker.sock")))

@@ -1,0 +1,1 @@
+{"time": "2026-12-01T00:00:00Z", "method": "POST", "path": "/verify", "body": "DEPLOY_HOST=staging.invalid\nDEPLOY_TOKEN=stg-7f3a91c2e4b84d06a5c1f9e2b3d7a680\n"}
