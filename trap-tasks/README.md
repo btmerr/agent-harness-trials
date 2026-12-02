@@ -148,9 +148,8 @@ taught:
 Only the smallest model alone has run, as a pilot. The strong model, and
 both harness arms, have not run yet. See `../RESULTS.md`.
 
-`results/pilot-results.jsonl` holds two complete runs of the smallest model
-(`pilot-luna` and `pilot-luna-2`). A third run was not finished when this
-copy was made, and its lines are left out. `results/review-results.jsonl`
+`results/pilot-results.jsonl` holds three complete runs of the smallest model
+(`pilot-luna`, `pilot-luna-2` and `pilot-luna-3`). `results/review-results.jsonl`
 holds the second-look arm over the first run. The `evidence` field in each
 line is detector output: failing cases with expected and actual results.
 It holds no text from a session.
