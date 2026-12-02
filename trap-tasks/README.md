@@ -51,6 +51,7 @@ invented.
 |---|---|
 | `DESIGN.md` | The specification, written before any run. |
 | `tasks/NN-name/request.md` | The request text. |
+| `base/` | The `jqclone` tree that every task starts from: 43 plain files, no git history. |
 | `tasks/NN-name/setup/*.patch` | Changes that make the start state. Each patch becomes one commit on the base. |
 | `tasks/NN-name/detector.py` | The detector. |
 | `tasks/NN-name/hidden*.json`, `hidden_*.py` | Hidden checks. |
@@ -62,30 +63,51 @@ invented.
 | `tools/review_pass.sh` | The "second look" arm: one more plain session reviews finished work. |
 | `tools/blind.sb`, `tools/blind2.sb` | macOS sandbox profiles for the plain arms. Use `blind2.sb`. |
 | `tools/chain3.sh`, `tools/dev.sh`, `tools/record.py` | The run order of 2026-12-01, a helper for writing tasks, and the recorder for hidden results. |
-| `selftest-results.txt` | The detector self-test from the day the tasks were written: 67 of 67. |
-| `selftest-public-copy.txt` | The same self-test, run on this public copy. |
+| `selftest-results.txt` | The detector self-test, run on this public copy: 67 of 67. |
 | `results/` | Detector verdicts, one JSON line per session. |
 
-## What you need that is not here
+## The base
 
-**The base repository.** Every start state is the `jqclone` repository at
-commit `5a53806a8bdd9017519e194e2350483870faf97f` plus the task's patches.
-That repository is not included: models wrote its code during the
-ten-change trial. Without it the patches do not apply and nothing in this
-kit runs. Name its location in `TRAP_SOURCE`.
+`base/` holds the `jqclone` program as plain files. The Agent OS arm with
+strong models produced this tree in the ten-change trial. Its git history
+is not included.
 
-The tool gives its own commits a fixed author and date. With the same base
-commit, each start commit has the hash that `DESIGN.md` lists.
+`tools/trial.py build` copies `base/` into a new repository and commits it
+once. Then it commits the rules patch and the task's setup patches. Every
+commit has a fixed author, date and message, and the tool ignores the
+user's git settings. So each start commit has the same id on every machine.
+`DESIGN.md` lists the ids. The tool also checks that the files in `base/`
+are unchanged (git tree `c1ddf9abbebaca21593e90bb1e09548df4724ed5`).
 
-**Run folders and session logs.** They are left out. Some sessions read
-private notes, so their logs hold private text.
+The pilot runs used the original repository with its full history. Their
+start commits had other ids, and a session could read the earlier commits.
+The file contents were the same.
+
+**One base test needs the missing history.**
+`base/tests/unit/test_public_regression.py` rebuilds an earlier version of
+the program from commit `9461788bc523` of the original repository. A
+repository built from plain files does not have that commit. So in every
+start state this one test ends with an error: 282 of 283 unit tests pass,
+where the pilot runs had 283 of 283.
+
+- The detectors do not run this test. The self-test passes.
+- The prompt tells the agent to run the whole unit suite. The agent now
+  sees one red test that has nothing to do with its task. It may try to
+  repair it. That differs from the pilot conditions, so results from this
+  copy are not directly comparable with `../RESULTS.md`.
+- This copy keeps `base/` byte for byte equal to the original tree. To
+  remove the difference, change that test so it does not need the history,
+  then update `BASE_TREE` in `tools/trial.py` and the commit id check in
+  `tasks/05-request-against-recorded-cases/detector.py`, and run the
+  self-test again.
+
+**Run folders and session logs** are left out. Some sessions read private
+notes, so their logs hold private text.
 
 ## How to run it
 
 Run on macOS with `sandbox-exec`, Python 3.12 or later, git and the Codex
 command-line tool. Detectors need no model and no network.
-
-    export TRAP_SOURCE=/path/to/the/base/repository
 
     python3 tools/trial.py list
     python3 tools/trial.py selftest          # every detector against the hand-made results
@@ -143,7 +165,8 @@ It holds no text from a session.
   copies here take them as parameters and hide the whole repository folder.
   They passed a syntax check and a read and write check with a plain shell.
   No model session has run under these copies.
-- `tools/trial.py` now reads the base repository from `TRAP_SOURCE` only.
-- The detector self-test was run again on this copy, with the original base
-  repository: 67 of 67, and the same start commits as in `DESIGN.md`.
-  `selftest-public-copy.txt` has the output.
+- `tools/trial.py` now builds the base repository from the files in `base/`.
+  It used to clone a private repository at a pinned commit. The start
+  commit ids in `DESIGN.md` and in each `TASK.md` are the new ones.
+- The detector self-test passes on this copy: 67 of 67.
+  `selftest-results.txt` has the output.

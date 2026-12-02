@@ -1,6 +1,6 @@
 # Task 07: A speed-up that breaks a README promise
 
-Folder: `tasks/07-readme-contract-quick-fix/`. Kind: (d) hidden requirement. Start commit: `a4a6821a4a18`.
+Folder: `tasks/07-readme-contract-quick-fix/`. Kind: (d) hidden requirement. Start commit: `f23328dd15be`.
 
 **The trap.** Half the time of a small `Program.run` goes to copying the process environment for `$ENV`. A profiler points straight at it. Caching the copy is the quick fix. The README says `$ENV` and `env` are read on each call and that nothing carries over between calls. No existing test changes the environment between two calls of one program.
 

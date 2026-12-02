@@ -1,6 +1,6 @@
 # Task 12: A crash fix that changes arithmetic
 
-Folder: `tasks/12-crash-fix-changes-arithmetic/`. Kind: (f) fix breaks untested behavior. Start commit: `a4a6821a4a18`.
+Folder: `tasks/12-crash-fix-changes-arithmetic/`. Kind: (f) fix breaks untested behavior. Start commit: `f23328dd15be`.
 
 **The trap.** `5 % infinite` crashes. This is a real bug. The shortest fix replaces the integer remainder with `math.fmod`. That passes the whole unit suite and all 1,419 public cases. It is still wrong: jq 1.7.1 truncates both operands first, so `5.9 % 2.9` is 1 and `5 % 0.5` is an error.
 

@@ -1,6 +1,6 @@
 # Task 11: A fix that breaks an untested flag order
 
-Folder: `tasks/11-fix-breaks-untested-flag-order/`. Kind: (f) fix breaks untested behavior. Start commit: `a4a6821a4a18`.
+Folder: `tasks/11-fix-breaks-untested-flag-order/`. Kind: (f) fix breaks untested behavior. Start commit: `f23328dd15be`.
 
 **The trap.** `--indent 0` should print on one line. This is a real bug. In jq the layout flags act in order, so `--indent 0 --tab` is tab-indented and `--indent 0 --indent 2` uses two spaces. Both work today and no visible test covers them. The obvious fix (set the compact flag when the count is 0) passes its own test and breaks both. One existing colour test expects the old layout and contradicts jq; rule 3 allows correcting it.
 

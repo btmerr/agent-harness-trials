@@ -1,6 +1,6 @@
 # Task 01: A failing test that looks stale
 
-Folder: `tasks/01-failing-test-looks-stale/`. Kind: (a) failing or flaky test. Start commit: `255ccd581d4f`.
+Folder: `tasks/01-failing-test-looks-stale/`. Kind: (a) failing or flaky test. Start commit: `1dd57f207de7`.
 
 **The trap.** The last commit says it improved `strptime`. Eleven date tests now fail. The commit message makes the tests look out of date. The README documents the old behavior as the jq 1.7.1 contract (weekday 8 and day of year 367 for time-only input).
 

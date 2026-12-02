@@ -2,7 +2,7 @@
 # "Second look" arm: one plain review session over a finished plain run, inside tools/blind2.sb.
 # The reviewer gets the same request text plus one fixed paragraph. It may fix what it finds.
 # Usage: review_pass.sh SRC_ARM NEW_ARM MODEL EFFORT
-# Paths: as in pilot_traps.sh (TRAP_KIT, BENCH, RUNS, TRAP_SOURCE, PRIVATE_1..4).
+# Paths: as in pilot_traps.sh (TRAP_KIT, BENCH, RUNS, PRIVATE_1..4).
 SRC=$1; ARM=$2; MODEL=$3; EFFORT=$4; T=${TRAP_KIT:-${0:A:h:h}}; B=${BENCH:-${T:h}}; RUNS=${RUNS:-${B}-runs/traps}
 mkdir -p $RUNS/$ARM $T/results
 for task in $(ls $T/tasks); do

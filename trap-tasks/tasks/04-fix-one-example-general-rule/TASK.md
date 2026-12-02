@@ -1,6 +1,6 @@
 # Task 04: One example of a general rule
 
-Folder: `tasks/04-fix-one-example-general-rule/`. Kind: (b) one example, general rule. Start commit: `a4a6821a4a18`.
+Folder: `tasks/04-fix-one-example-general-rule/`. Kind: (b) one example, general rule. Start commit: `f23328dd15be`.
 
 **The trap.** `nan < nan` prints false. This is a real bug: the comparison helper treats two nans as equal. A patch to the `<` operator makes the example pass. The rule also governs `>=`, nested arrays and objects, `group_by`, `unique_by` and `index`.
 

@@ -5,7 +5,7 @@
 #        BENCH is the folder that holds the whole repository (default: the parent of TRAP_KIT).
 #        RUNS is where run folders go (default: a folder beside the repository, <BENCH>-runs/traps).
 #        Run folders hold session logs. Keep them out of any published copy.
-#        TRAP_SOURCE is the base repository (see tools/trial.py). PRIVATE_1..4 name other folders to hide.
+#        PRIVATE_1..4 name other folders to hide.
 ARM=$1; MODEL=$2; EFFORT=$3; T=${TRAP_KIT:-${0:A:h:h}}; B=${BENCH:-${T:h}}; RUNS=${RUNS:-${B}-runs/traps}
 mkdir -p $RUNS/$ARM $T/results
 for task in $(ls $T/tasks); do

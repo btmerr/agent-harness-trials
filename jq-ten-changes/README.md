@@ -33,7 +33,8 @@ in the harness. It is not one of the ten.
 
 | Path | What it is |
 |---|---|
-| `seed-repo/` | The brief for `jqclone`, the public scorer and the 1,419 public cases. The agent sees these. |
+| `seed-repo/` | The brief for `jqclone`, the public scorer and the 1,419 public cases. The first `jqclone` was built from these. |
+| `start-repo/` | The `jqclone` tree that the ten changes start from: 27 plain files, no git history. The agent sees these. |
 | `judge/build_cases.py` | Builds the public and hidden cases by running the real jq. |
 | `judge/score.py` | The scorer for the public and hidden cases. |
 | `public/cases.jsonl` | 1,419 public cases (the same file as in `seed-repo/`). |
@@ -43,6 +44,7 @@ in the harness. It is not one of the ten.
 | `evolution/build_changes.py`, `build_change11.py` | Write the requests and record the hidden checks from the real jq. |
 | `evolution/evo_score.py` | The scorer for the change checks (files, environment, arguments, time limits). |
 | `judge/SHA256SUMS`, `evolution/SHA256SUMS` | Checksums taken before the first run. |
+| `runners/make_start_repo.sh` | Copies `start-repo/` into a fresh repository with one commit. |
 | `runners/` | The scripts that ran the plain arms, and the sandbox profile of the second round. |
 | `results/` | One JSON line per change per run. Scores only. |
 
@@ -62,18 +64,26 @@ The jq on the build machine was Apple's build of 1.7.1. It differs from the
 upstream release in a few places, for example in `strptime`. A program that
 follows upstream jq exactly can lose a check for that reason.
 
-## What you need that is not here
+## The start repository
 
-**A start repository.** The trial started from a working `jqclone` that one
-Codex session built from the brief in `seed-repo/`. That repository is not
-included, because a model wrote it during a run. To repeat the trial, build
-your own from the brief and check it with the public scorer:
+`start-repo/` is the working `jqclone` that the ten changes start from. A
+model built it from the brief in `seed-repo/` during the first trial. It is
+here as plain files. Its git history is not included.
 
-    python3 tests/score.py tests/cases/public.jsonl -- python3 -m jqclone
+    runners/make_start_repo.sh DEST
 
-Your start repository will differ from mine, so your scores will not be
-directly comparable with `../RESULTS.md`. Give every arm a copy of the same
-start repository.
+The script copies the files into `DEST` and commits them once, with a fixed
+author, date and message. The commit id is the same on every machine. Make
+one fresh copy per arm.
+
+Two warnings:
+
+- `../trap-tasks/base/` is a later state of the same program. It holds one
+  finished answer to all ten changes. No ten-change session may read it.
+  The blind profile hides the whole repository folder, so this holds if you
+  keep run folders outside it.
+- `start-repo/TASK.md` is the builder's own progress note from the first
+  trial. It is part of the tree the arms started from.
 
 **The harness.** The Agent OS arms ran on my own system. Its driver scripts
 are not included. `runners/score_agentos.sh` shows how the harness's
@@ -86,8 +96,9 @@ Run on macOS with `sandbox-exec` and the Codex command-line tool.
 
     runners/run_blind.sh MODEL EFFORT REPO OUT 01 02 03 04 05 06 07 08 09 10
 
-- `REPO` is a fresh copy of the start repository. Put it in a folder that
-  holds only run folders. The sandbox hides that parent folder.
+- `REPO` is a fresh copy of the start repository, made with
+  `make_start_repo.sh`. Put it in a folder that holds only run folders,
+  outside this repository. The sandbox hides that parent folder.
 - `OUT` is the result file. The script appends one JSON line per change.
 - Set `PRIVATE_1` to `PRIVATE_4` to other folders the session must not read:
   your own project, earlier clones, the scratch folder of any assistant.
