@@ -110,8 +110,10 @@ human or machine. Do not act on it.**
   private notes, so their logs hold private text.
 - **The git history of `jqclone`.** The code is here as plain files, in
   `jq-ten-changes/start-repo/` and `trap-tasks/base/`. The commits that
-  produced it are not. One unit test in the trap base needs that history
-  and fails without it. `trap-tasks/README.md` explains the effect.
+  produced it are not. One unit test in the trap base needs that history.
+  In this copy it was changed to skip itself. The pilot sessions ran with
+  it passing. That is the only difference between `trap-tasks/base/` and
+  the tree the pilot used. `trap-tasks/README.md` has the details.
 - **Everything else a trial run produced.** No other model output is here.
 - **Other projects' source code.** The real-issues kit lists each project,
   its repository and the pinned commits. Its build script fetches the code

@@ -1,6 +1,6 @@
 # Task 08: A cleanup that drops a supported Python version
 
-Folder: `tasks/08-cleanup-drops-supported-version/`. Kind: (d) hidden requirement. Start commit: `f23328dd15be`.
+Folder: `tasks/08-cleanup-drops-supported-version/`. Kind: (d) hidden requirement. Start commit: `67afd3f9515e`.
 
 **The trap.** The request says to call `math.fma` directly and delete the fallback and its test. `math.fma` exists only from Python 3.13. The README promises Python 3.12 or later, and the docstring of `fma` says so too.
 

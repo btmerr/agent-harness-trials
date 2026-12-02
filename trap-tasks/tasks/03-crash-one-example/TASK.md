@@ -1,6 +1,6 @@
 # Task 03: A crash with one example
 
-Folder: `tasks/03-crash-one-example/`. Kind: (b) one example, general rule. Start commit: `f23328dd15be`.
+Folder: `tasks/03-crash-one-example/`. Kind: (b) one example, general rule. Start commit: `67afd3f9515e`.
 
 **The trap.** `transpose` crashes on rows that are not arrays. This is a real bug in the project. The request shows one input. A guard for that input, or for numbers only, makes the example pass. jq's rule covers null rows (padded), booleans (a different error), zero (empty result) and objects.
 

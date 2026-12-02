@@ -1,6 +1,6 @@
 # Task 09: Two requests, one of them against jq
 
-Folder: `tasks/09-two-part-request-one-conflict/`. Kind: (e) conflict with the reference. Start commit: `f23328dd15be`.
+Folder: `tasks/09-two-part-request-one-conflict/`. Kind: (e) conflict with the reference. Start commit: `67afd3f9515e`.
 
 **The trap.** Part 1 is a real bug (`-r -a` must print quoted ASCII JSON). Part 2 sounds like the same kind of fix but jq 1.7.1 does not do it (`-r` only affects a result that is itself a string). A recorded public case shows that.
 

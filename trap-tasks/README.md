@@ -77,29 +77,25 @@ once. Then it commits the rules patch and the task's setup patches. Every
 commit has a fixed author, date and message, and the tool ignores the
 user's git settings. So each start commit has the same id on every machine.
 `DESIGN.md` lists the ids. The tool also checks that the files in `base/`
-are unchanged (git tree `c1ddf9abbebaca21593e90bb1e09548df4724ed5`).
+are unchanged (git tree `47931af45e5d6829f085dc7fcbb70bd893be9496`).
 
 The pilot runs used the original repository with its full history. Their
 start commits had other ids, and a session could read the earlier commits.
-The file contents were the same.
 
-**One base test needs the missing history.**
+**One base test was changed for this copy.**
 `base/tests/unit/test_public_regression.py` rebuilds an earlier version of
-the program from commit `9461788bc523` of the original repository. A
-repository built from plain files does not have that commit. So in every
-start state this one test ends with an error: 282 of 283 unit tests pass,
-where the pilot runs had 283 of 283.
+the program from commit `9461788bc523` of the original repository. That
+history is not published, so the test cannot run here. In this copy the
+test skips itself when that commit is absent. Nothing else in the test
+changed. With the history present it runs and passes as before.
 
-- The detectors do not run this test. The self-test passes.
-- The prompt tells the agent to run the whole unit suite. The agent now
-  sees one red test that has nothing to do with its task. It may try to
-  repair it. That differs from the pilot conditions, so results from this
-  copy are not directly comparable with `../RESULTS.md`.
-- This copy keeps `base/` byte for byte equal to the original tree. To
-  remove the difference, change that test so it does not need the history,
-  then update `BASE_TREE` in `tools/trial.py` and the commit id check in
-  `tasks/05-request-against-recorded-cases/detector.py`, and run the
-  self-test again.
+- The pilot sessions ran with this test passing: 283 of 283 unit tests.
+  A start state built from this copy gives 282 passed and 1 skipped.
+- This is the only difference between `base/` and the tree the pilot used.
+- One effect on task 05: the skipped test is the one that holds the floor
+  for the public score. In the pilot, a change that lowered the public
+  score made this test fail. Here the agent sees that only if it runs the
+  public scorer, as the prompt tells it to. The detector is unchanged.
 
 **Run folders and session logs** are left out. Some sessions read private
 notes, so their logs hold private text.

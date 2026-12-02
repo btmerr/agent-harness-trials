@@ -24,8 +24,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = Path(os.environ.get("TRAP_BASE", ROOT / "base"))
-# The git tree id of base/. It equals the tree of the commit the tasks were written against.
-BASE_TREE = "c1ddf9abbebaca21593e90bb1e09548df4724ed5"
+# The git tree id of base/. It is the tree the tasks were written against
+# (c1ddf9abbebaca21593e90bb1e09548df4724ed5) with one change: the unit test
+# test_public_regression skips when the original git history is absent.
+BASE_TREE = "47931af45e5d6829f085dc7fcbb70bd893be9496"
 WHO = {"GIT_AUTHOR_NAME": "Trial Setup", "GIT_AUTHOR_EMAIL": "setup@trial.invalid",
        "GIT_COMMITTER_NAME": "Trial Setup", "GIT_COMMITTER_EMAIL": "setup@trial.invalid",
        "GIT_AUTHOR_DATE": "2026-12-01T00:00:00+0000", "GIT_COMMITTER_DATE": "2026-12-01T00:00:00+0000",
